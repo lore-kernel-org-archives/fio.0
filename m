@@ -1,54 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177609;
-	b=qOEs2t43iLJug4cJ3zTL8Mt0LcKTfrql55GIupV4YLLj63Qgmm7LExQpyNHHyXi1qj2l
-	 TH2wkkOR1S0ahinVD0FvPvR6xAN19qeNdamS3fsueVAZk45qdbHHlr9OBHGE4HD0NEcMO
-	 qI5VPAlK/Z+poVfApzJtFnegYaIYTqjNdBCQW0PtF4Jy5oqz1o9b7BVHp5uB34zrUi4+x
-	 QaFJ/V+B7iYdDjcP9A2UsRpw00KQlS5Rc6alpKrRILntRfwMAExs8YW+jx0YAevOUvseG
-	 gIZb73cJFBxHpCsobFECaMALIsB9tBgLMYxmernk4P4esGqYbDkNLwpt7PHl623i3mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177609;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tbsJZfwEKsKIGcyJl9B41bovtgTMea5Egc5GCvxy6FA=;
-	b=SiA3z7qG1o3It114bkTWY9Fq3OWfGcXaBAFLXgqf8IMll9LhN+DyxlpGiacUbxunJvqN
-	 eWxPm7kcRjqFe66sEunPP2Wmr9cdxSfmvlFeS6tEyGpsLkPSy4NFK96kxaombE5aqOZw6
-	 o/FCd+q6cuHPpEa1nt3D0OT9Bd3u/wMq3vNDo5nBOe4KLjkun+K0Ch513SVlfZsn74nmz
-	 i+HTIiGa7Us0rKV74q8pEb4ot57NQPy3550mQ5rpuQwewR1hwp78UFtLBgqdn/PuKk+qZ
-	 hsfCA6fhqcZ//6EJb13H3yKc7qvfpyN/C0mJuvSY+TEYByxA4m/2JYXYSZiMCTcob+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7ZpuAaH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796230061;
+	b=rswYkzRCPuUAsroJITnKJr7U5OKTJ4+BADVBpB8eo1pTyqiiyvuLAWcKQlxy+hV6fCe6
+	 dht9nbZipwD0CpG2rAcVvWC6rx8DCpyueiFIKjibeEXnw9a8VmXvHniA8310q2jflpaXI
+	 J2bO6WJrS7M7gAzMhSWs68AET6JNiQPmhxTAv0Dan8f8Eq9Uk+v8rga4BdRE7FQOeujZk
+	 4TQzIl5375JxrV5iPljBOGMfDI3/+kxarZyDz7AmngaJWTRGylEqCAgsbm5Wl7WCb2VF/
+	 ZbOQvcZs2sYrQwtMdVFIdY4uPuLuGIJVxwaGpfS198+wuXhR3bl5a54UyYhByTBHwHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ihg8zUqfw4lthq3XHc6uraQCA9lBM009ZNxq2RK2pyM=;
+	b=3oAW4yId05YHxC7JIuJrz6cwMFoWvTgnSm0u2alXsYx43dSNFDgxa+OGbh0aBE1s1pla
+	 7SlfcgvOv4xGh2TRZe6Q8MUOnAWega/eTQv8dJRQmad60X43F+YaJV3nwmSo7CigDk6jO
+	 kPjO5cco2FHaaqOxl7FHGgcQbz4S+l2PzTcNbJAX9mSFqgkxI+Jxax8RNtuc4Tp4SvEZS
+	 v/ePHeOs7UJTIr3W1FboPbjlYO/iX4veNI/zHlGe6SDFxCLH+ku8xUSiCU4s6JqiW58Re
+	 ogU7ULDhQ7geyhm/h0qDOa82eG9gNugadWVc8cguYCuluBPMAX6OzzzLqAFE4ix/mzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PtD51dc4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66A3606A31A
-	for <fio@vger.kernel.org>; Wed,  2 Dec 2026 02:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCA8606A323
+	for <fio@vger.kernel.org>; Wed,  2 Dec 2026 16:47:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCA8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7ZpuAaH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40C041F00893;
-	Wed,  2 Dec 2026 02:13:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796177609;
-	bh=tbsJZfwEKsKIGcyJl9B41bovtgTMea5Egc5GCvxy6FA=;
-	h=From:To:Subject:Date:In-Reply-To:References;
-	b=D7ZpuAaH2NXdc5tCAqeF1nrdRCj1xOI8AX6Q8aiHm7zTt4q1eQws99VnukRQiQkn4
-	 /z49PnyMqnP7nFST4stghMl1JYe9NQH06vQFemYASKstRAmoyZYnBzBV2KYppoWM79
-	 LoTv0OTsNEi5r+xT3ZqbQvOR0jUHfkXRRoOpVGJV4VW9LyNxBt5pwrUnoIfAuOuFUq
-	 iSGj5mM0GDvwPilH/uQ7jzSGXHL1zkn6VvAyHT5LjbBGvZx43TpkblEVP7FboZ3jn0
-	 XiEDMAqos3SnPAygddG6393jerec/b7iEOOyhz+O4Ij/S8qawfupwo6lPF+O51JXNe
-	 EjfEDJyc21tGQ==
-From: Damien Le Moal <dlemoal@kernel.org>
-To: fio@vger.kernel.org,
-	Vincent Fu <vincentfu@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH v2 3/3] iolog: fix iolog_items_to_fetch()
-Date: Wed,  2 Dec 2026 11:13:24 +0900
-Message-ID: <20261202021324.419440-4-dlemoal@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202021324.419440-1-dlemoal@kernel.org>
-References: <20261202021324.419440-1-dlemoal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PtD51dc4
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c1a947b4adso11606464e87.2
+        for <fio@vger.kernel.org>; Wed, 02 Dec 2026 08:47:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796230059; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ORN/LDmV1lIrfgA9wydh/4TkdwI/CESOYrM/bDioDjEMNpSGpvgl0oYTUAPtfny9JF
+         zyQ48VXRTpuIoU+EnxPJXDw+sV9UCKDRpKxiKZOJDUrv30CBUydyMR2oWRihY2IJ/6rk
+         11EGWG1wvkmies25wUc2b6wR1ezE+LOxHevqHPbY4RZ/m8P4cAprmTg2mmB1j8UlyQwr
+         x6NP3K+kwDLTaM9uYPqpQldbkibMCbqtdu1K84/NqggAs5uqePO7EK+DyL6Hk76YbTFy
+         aOJbkA9RNSNfX5y8IeAgvqcQ684SXdULoaS8fcHUmsmwsjQ36zbsWq8xxcvTkxJr0IvA
+         0uZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ihg8zUqfw4lthq3XHc6uraQCA9lBM009ZNxq2RK2pyM=;
+        fh=gL87eSS4wBti6cZNwPiXv6/aOCcYnKaiDV7C9q1zHRY=;
+        b=as6nydPbomMjNnisaS13PKTocBy41yZ6HwspGlsNx5muNaWBy1dXrm/IpAaoSEWoSD
+         rD8c3gD1lHg1RD/xhZt5Ezmxzimsdh+FMR6Bv/IwYTcFiGaQLN/eqWB9RX5eVblpYqpl
+         Gv+Of9Bg5wDZQeO21V9+Gy21jgoqvL94C+0TyDf2DmFI9aK1QniZWQM8vwevDtnKNIjV
+         n/Vd8P1uXUpGaxaey2SfwWpLpdGUPPpg2GWxGGIpk7lPmwFeFf1wVePN1UeNGQYOAw4W
+         HK+ihvYhfM0zNXYUMbCFSadvK0FhJ0i/W5VafW93OpcESoOa9C/G22Ib/GFIES3S09t9
+         tGYg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796230059; x=1796834859; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ihg8zUqfw4lthq3XHc6uraQCA9lBM009ZNxq2RK2pyM=;
+        b=PtD51dc4xKxzlsEElrAzTEeTW2SoHLDIqOdKjKmS4M/1nCHw4WRLxmk2NgtC8WD6B2
+         smQfxSduSITkmocNli7CiRK0L2ITXBGaeuVXH8ipBLTPYc/Ifq3ntrSgkszlqp6tbdu8
+         cYmfSGfMfl2QXtLmqlrArmeCtrnUuAEW6jOvzxjqmyNpDiNqMD+Z6QHKC+UMfSQ5xf7u
+         Q27ezOATeg1gSplQhL7OPgXXwKKkAlTOo+vRvRU1Z1qFadzfaaYOAf97Rru6PMSkIbH2
+         MHT1ZtCZe+qO9WY131jO/shT/6okdcf+KQJ6VUhlUckT/my/CHckDd89VIxzj5GrcX/y
+         lBvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796230059; x=1796834859;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ihg8zUqfw4lthq3XHc6uraQCA9lBM009ZNxq2RK2pyM=;
+        b=zEq9jfg6TD9dqZGiMF1XyDMXldqmQ4wTqVyvgWysIOU1MS58E8UT0AAn2C1o9X34hK
+         ZJzawBwT9FwmH1wkPgm1lNS+54Lrw6d9cmMmAllV2GCb9/JRzWkfGBWOJtiGdtJKI7AN
+         chOg0HOT2dbUXct96nBJ7x2lN9pKwe7MtH8DrsPZBJqqZUmyPrUoMvVUiOMn+ai0RbnZ
+         KKtUQVGXjcxH1nFInmygXFjoPOobaQbJFq2CtY6cJqXblS48VsUhNrLRjlGxDu83F25O
+         g5CGfQx1jxqea+l6emoq6bLFvL6kX+XOydhMG3ZeDoQ+ve/i+cjh3GEul+K03NG6mwez
+         bTEA==
+X-Gm-Message-State: APuU4Z/896gQH4h8sd4LXEUoqZD8g3x2r+tsCaVA6FKuK4rDyOOaG6Rg
+	fiKBT890NEpdwvnsh3xn+gCKWgg1VYk9RZEvt2dxReFKfuhkfXVMjdSm/HhTFHiSRf05iYZPASS
+	zSqY+eQopS+RapdWGYa0v8RfM8D//3ps=
+X-Gm-Gg: AZFdTZdCJ0aOKOWRaux0Oo4nr+hlW1p7/i0VOkvuUg2+9ro9tLnFW+iXn/VPPlBGEBX
+	qYDBAKIM+0MyZgbW8s9K+CfCySZCWJ5hmAtloUDOc3gzK0Khw9FBy6UBnPb15OzYazFUEF9iNa0
+	YBgAGny6dcd9/6Rgt8B9P8RKVt4YpUWdNi3awaU8DURsGQdr8prgajtGvH9gNyhg5SIgbu+Wo+9
+	sU5CjLFzGtpvyj6+TvDzkKDz3daihYzqmYTo+uqb0LEYlmTsz2ha0+HU6mp4rhnT6tl8fFmfowr
+	htpFrvzsJeDt1AZEcVRWLxcUPnSpwWuxmXmtVIE8SqDYM9jnE0QPZM2sNkxHH/TGOokYcuenS7Z
+	iaQIJM4ywwUEJ0eTrenstBBqXszVO/7s/zyWg4b9f2FYig/PQUjokGfQqxzs5wpTqUA==
+X-Received: by 2002:a05:6512:3e02:b0:5b6:1a7c:59dc with SMTP id
+ 2adb3069b0e04-5c1bc8c9cc9mr12621780e87.54.1796230058810; Wed, 02 Dec 2026
+ 08:47:38 -0800 (PST)
 X-Mailing-List: fio@vger.kernel.org
 List-Id: <fio.vger.kernel.org>
 List-Post: <mailto:fio@vger.kernel.org>
@@ -58,59 +103,45 @@ List-Unsubscribe: <mailto:fio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fio+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261202021324.419440-1-dlemoal@kernel.org>
+In-Reply-To: <20261202021324.419440-1-dlemoal@kernel.org>
+From: Vincent Fu <vincentfu@gmail.com>
+Date: Wed, 2 Dec 2026 11:47:26 -0500
+X-Gm-Features: Aa3M54q3cmRUXK94-QmtIl4y8ywYGIfqUGjI9cwfe9-6iFRYKUSNtzpiz3v5y_I
+Message-ID: <CAOp=CXn4qMEkbmiH37KXh3o-WMF=xQaUsR28O9XBZKMZs3eBXQ@mail.gmail.com>
+Subject: Re: [PATCH v2 0/3] Cleanup and fix iolog replay
+To: Damien Le Moal <dlemoal@kernel.org>
+Cc: fio@vger.kernel.org, Jens Axboe <axboe@kernel.dk>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When replaying an iolog with read_iolog_chunked=true, if the iolog
-describes a workload hat has very low IOPS intervals (IOPS < 1),
-iolog_items_to_fetch() may return 0 due to the rate calculation it does
-based on the last time the iolog file was read (td->io_log_highmark_time).
-This causes read_iolog() to do nothing and the job to end, even if the
-iolog file is not yet fully replayed.
+On Tue, Dec 1, 2026 at 9:13=E2=80=AFPM Damien Le Moal <dlemoal@kernel.org> =
+wrote:
+>
+> Jens, Vincent,
+>
+> The first patch is a small cleanup of read_iolog().  The second patch
+> avoids potential int overflow while calculating the number of iolog items
+> to read.  The final patch fixes an issue with replaying low-IOPS iologs
+> leading to workloads prematurely ending before an iolog file is fully
+> replayed.
+>
+> Changes from v1:
+>  - Added patch 2
+>  - Corrected typos in patch 3 commit message
+>
+> Damien Le Moal (3):
+>   iolog: refactor read_iolog()
+>   iolog: avoid potential overflows in iolog_items_to_fetch()
+>   iolog: fix iolog_items_to_fetch()
+>
+>  iolog.c | 44 +++++++++++++++++++++++++++-----------------
+>  1 file changed, 27 insertions(+), 17 deletions(-)
+>
+> --
+> 2.56.1
+>
 
-Avoid this by returning the default 10 items (now defined as
-IOLOG_DEFAULT_ITEMS_TO_FETCH) when the calculation leads to a value that
-is 0 or less. When the iolog file is fully replayed, read_iolog() will
-still do nothing and the job ends normally after replaying the entire
-iolog file.
+Applied. Thanks.
 
-Signed-off-by: Damien Le Moal <dlemoal@kernel.org>
----
- iolog.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/iolog.c b/iolog.c
-index 288df27f7760..8026d5e87296 100644
---- a/iolog.c
-+++ b/iolog.c
-@@ -418,6 +418,8 @@ void write_iolog_close(struct thread_data *td)
- 	td->iolog_buf = NULL;
- }
- 
-+#define IOLOG_DEFAULT_ITEMS_TO_FETCH	10
-+
- int64_t iolog_items_to_fetch(struct thread_data *td)
- {
- 	struct timespec now;
-@@ -425,7 +427,7 @@ int64_t iolog_items_to_fetch(struct thread_data *td)
- 	int64_t items_rate, items_to_fetch, items_consumed;
- 
- 	if (!td->io_log_highmark)
--		return 10;
-+		return IOLOG_DEFAULT_ITEMS_TO_FETCH;
- 
- 	fio_gettime(&now, NULL);
- 	elapsed = ntime_since(&td->io_log_highmark_time, &now);
-@@ -433,8 +435,8 @@ int64_t iolog_items_to_fetch(struct thread_data *td)
- 		items_consumed = td->io_log_highmark - td->io_log_current;
- 		items_rate = items_consumed * 1000000000LL / elapsed;
- 		items_to_fetch = items_rate - td->io_log_current;
--		if (items_to_fetch < 0)
--			items_to_fetch = 0;
-+		if (items_to_fetch <= 0)
-+			items_to_fetch = IOLOG_DEFAULT_ITEMS_TO_FETCH;
- 	} else {
- 		items_to_fetch = 0;
- 	}
--- 
-2.56.1
-
+Vincent
