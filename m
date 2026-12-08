@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302810;
-	b=cnbJFJ6LpMAGLicFYsX75qAXlE8wjnqzy299QLwXXeAd9uUyHxHZ4R8M3TcRVM8pp9Nv
-	 q7YqIJtwhlcspLQf4kydk/g6aboGpHLwYsRtm1T4wEv8EspKApp1VBKnKq7nAWU3elq2c
-	 cFAz1p1JY1Lpl3jEU4yQSgX9FjaEEdP7NHR/u37zbA0gL+DIepLzPRrFyzyJQgxKMjEwC
-	 BwMvwj0D/jc48f8/iqWyNvs8mx2V+QpW7tMm0dpziEYnT3yePMT71BGPrScxgaI2UJFL9
-	 4bQWdH/g/KdsDauI5xMDyY/Hb33Dcqf7Rx5y3fw1/NLwkQYa5U6EaqSd77pB4PvRNwA==
+	t=1796734816;
+	b=NvAerS7Gn6g2tmoaPOUbUxaI9Yn0Egz1zHJslq3Th35N0My6TJ8aJleOY0ASSaRAhSey
+	 +Vh9APlQPJQ7QrfGHb4gUATfqOWwoHSfrl0lF9ITlJ8G08drKoJUpXXcAThFeDKQTNNqW
+	 LfS4ZlMIYIo6UZVUijqFgY9uqrw2BjdHMAUQROLPYVn5da0khwLFgRtVtEvoLi3EtHhh6
+	 RezW+Eg8qHPX6FdJT4Ekc0M2axwzrTu2sD0UKQCwrkrYJik1YR0LSbFKf5RQnvs4RCZbQ
+	 Tkp/i9n8HwA5ltgnnpD/4id8Edv99QdJ1YOaaGPnPayqUi1FwjtZ/GBMWRri7jeLJGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734816;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Subject:From:To:
 	 User-Agent:Date:Message-Id;
-	bh=tCRdSI2ppdEhVsATSaAG4wER60M8Jh13RYoim3S4TUI=;
-	b=oGgWxHOU/nkjz/Ae1kf/T4xnV8oDVBtGf9RDm5tP4qsNeTRb1c1x30zPQUiq5rFXMR2Q
-	 S2q8hiInSKkB0tRMufPnlsn0bZOhWfkIzWu0xhJ1ioqYAGOtTmyr+fMf4nyGFUL01yfZz
-	 ldaWNq0G0uEasdlzmRf/Qv4hKbr1HtnaGfS9+J3xPkd0UgUm0a1stVGZZ+6FDTy81XgE1
-	 oIlCZMq1ZLctUd+Y0kdHRrFzTHaikyZHDGaSjFboMCCeF86WsPmHxAyAzESR+w5YZOaVB
-	 rTGB6oZr3FEBCUO5lV6tyIIAZqOYh51No4sNqXkzjfvTaRp5EPEkdfyYYiNDM2iHJWw==
+	bh=H8n2VKeq6K0YnVpZPLMEhD1WKdq2XyNj1bZq/Tv8BUE=;
+	b=VgudVoLQJT3pRN97R7Rd5NlNY9lCBF6n2CBRFFtPt7gqM8mwAlgFH/7wm8cK/KRwqY0q
+	 Rah5Yg6O3A41uSbyY/CPxP2Hh9Z7xBezkRoPC+cUN5CMkvgxDerGC4FsAup6LFJYxj96B
+	 YTDtshIxlsqzG8fbecJYmXhyGbce0YACgqwz8UYinI/dvJmfhyQqwvHVu/mLwtAd7k8s7
+	 FDjDc8myH46cIY+NGWJDFY1H9vLVZLnWbxk2WXwowYTcpCmeoG0TtofwK4WDDRN20qtd5
+	 nH0v46tSm1EOwFmeDgWFty/zFFghzias38h/ktOMRR+ZZb5O+/T+NWYaHUy0nEPjE7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.dk;
 	spf=fail smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=jy6RqMz1;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OPCpw3iV;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B210606A334
-	for <fio@vger.kernel.org>; Thu,  3 Dec 2026 13:00:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B210606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7743606A31D
+	for <fio@vger.kernel.org>; Tue,  8 Dec 2026 13:00:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7743606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=jy6RqMz1
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=OPCpw3iV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Message-Id:Date:To:From:Subject:Sender:
-	Reply-To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
+	d=infradead.org; s=desiato.20200630; h=Message-Id:Date:To:From:Subject:Sender
+	:Reply-To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
 	Content-Description:In-Reply-To:References;
-	bh=tCRdSI2ppdEhVsATSaAG4wER60M8Jh13RYoim3S4TUI=; b=jy6RqMz137a1DYQJXNOqBuqko4
-	Mks2pKBTv8/52ZJM5DitJ5URuLU34rU4SYRDpE4iv+GP1z1X9sOO1l24DO+Pti80chPzJTMy/2uSC
-	LRh1jwp7jggEx5GUij76UZkg6I7w2P4iufmLs0F36Yfu7G5HTBEjHHDiIvQPkmkkRzQtmWEEZSyS8
-	GUCE63Llg1mqLyaU0CWhj4fkinHQCFMm3jUvct+bQjbQg/uD8fOTTXSwTF5aGf54R8T/fmVhGX8Q1
-	kkCbDk8rbmAdi6pvUK42brWYJ+smlB6Jp1Ve0KPFCqFlDv1xpQGyNpV3jp1pwNXsEy1TCMfys/sfb
-	7JdUU/CQ==;
+	bh=H8n2VKeq6K0YnVpZPLMEhD1WKdq2XyNj1bZq/Tv8BUE=; b=OPCpw3iVR6X1bywKDiIYVcXsF1
+	sYc+QvjPmwh2OCWt8k3LKHUXY9yh6Hq+io99kfOWrzDXa5t0U/mJht/8NvhPNsQSXbZ+2WD/qNNMA
+	jtqx2HaqsiFtU46kcicdTv0+LzJN+1BMZQVRt47PNyQTSgKdlRk0+Xne0Qjv2sRQ4q/nrXMJylZjZ
+	+pjjAGLguhY12CXh597lrFeh1uI/xFA6ra3RQ34XvCZBoOWnLyoLeUy/cocamIyWMObDnM23QOWn/
+	ysDgamvPl/C9RNirx+QecnyMYD6JEbbYBoThqpkn/mVsOTHe8KFFtLva0QLaFi109NvKKMtF3Advk
+	Xnjq0UHw==;
 Received: from [96.43.243.2] (helo=kernel.dk)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ6Pt-00000006JbW-1gyO
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaune-0000000HO1U-1I6Q
 	for fio@vger.kernel.org;
-	Thu, 03 Dec 2026 13:00:05 +0000
+	Tue, 08 Dec 2026 13:00:11 +0000
 Received: by kernel.dk (Postfix, from userid 1000)
-	id 9E99F1BC013C; Thu,  3 Dec 2026 06:00:01 -0700 (MST)
+	id 255C91BC01D2; Tue,  8 Dec 2026 06:00:02 -0700 (MST)
 Subject: Recent changes (master)
 From: Jens Axboe <axboe@kernel.dk>
 To: <fio@vger.kernel.org>
 User-Agent: mail (GNU Mailutils 3.17)
-Date: Thu,  3 Dec 2026 06:00:01 -0700
-Message-Id: <20261203130001.9E99F1BC013C@kernel.dk>
+Date: Tue,  8 Dec 2026 06:00:02 -0700
+Message-Id: <20261208130002.255C91BC01D2@kernel.dk>
 X-Mailing-List: fio@vger.kernel.org
 List-Id: <fio.vger.kernel.org>
 List-Post: <mailto:fio@vger.kernel.org>
@@ -64,1167 +64,874 @@ List-Unsubscribe: <mailto:fio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fio+owner@vger.kernel.org>
 Precedence: list
 
-The following changes since commit bbaaade1e3e0f6b624ae48429df67df3c9764070:
+The following changes since commit 14cb88074d190c5193ad062660ea31ce4aae57b0:
 
-  Merge branch 'fix-memleak-filename' of https://github.com/mmkayPL/fio (2026-11-30 13:25:29 -0500)
+  Merge branch 'feat/musa_support' of https://github.com/superleo/fio (2026-12-02 13:31:12 -0500)
 
 are available in the Git repository at:
 
   git://git.kernel.dk/fio.git master
 
-for you to fetch changes up to 14cb88074d190c5193ad062660ea31ce4aae57b0:
+for you to fetch changes up to 0d4c8f40d19f2cc761c0074e94b7515b01852984:
 
-  Merge branch 'feat/musa_support' of https://github.com/superleo/fio (2026-12-02 13:31:12 -0500)
+  ci: add a make style check for pull requests (2026-12-07 11:59:11 -0500)
 
 ----------------------------------------------------------------
-Damien Le Moal (3):
-      iolog: refactor read_iolog()
-      iolog: avoid potential overflows in iolog_items_to_fetch()
-      iolog: fix iolog_items_to_fetch()
+Jens Axboe (1):
+      Merge branch 'engines/xnvme-v0.8' of github.com:karlowich/fio
 
-Vincent Fu (1):
-      Merge branch 'feat/musa_support' of https://github.com/superleo/fio
+Karl Bonde Torp (2):
+      engines/xnvme: update to the xNVMe v0.8 API
+      engines/xnvme: fail the job on errors instead of asserting
 
-xiao lei (4):
-      gpuaccel: add an optional buf_register_size hook
-      libmufile: add the ioengine, optgroup bit, and configure probe
-      libmufile: document the engine and add job examples
-      libmufile: add the smoke script and errno unit tests
+Swarna Prabhu (1):
+      fio: add 'make style' target to check patch style
 
- HOWTO.rst                           |  47 +++++-
- Makefile                            |   5 +
- README.rst                          |  32 ++++
- configure                           |  46 +++++
- engines/gpuaccel.c                  |   6 +-
- engines/gpuaccel.h                  |   6 +
- engines/libmufile.c                 | 323 ++++++++++++++++++++++++++++++++++++
- engines/libmufile_errno.h           |  34 ++++
- examples/libmufile-mufile.fio       |  45 +++++
- examples/libmufile-posix.fio        |  45 +++++
- fio.1                               |  47 +++++-
- iolog.c                             |  44 +++--
- optgroup.c                          |   4 +
- optgroup.h                          |   2 +
- t/libmufile-smoke.sh                |  74 +++++++++
- unittests/engines/libmufile_errno.c |  57 +++++++
- unittests/unittest.c                |   1 +
- unittests/unittest.h                |   1 +
- 18 files changed, 787 insertions(+), 32 deletions(-)
- create mode 100644 engines/libmufile.c
- create mode 100644 engines/libmufile_errno.h
- create mode 100644 examples/libmufile-mufile.fio
- create mode 100644 examples/libmufile-posix.fio
- create mode 100755 t/libmufile-smoke.sh
- create mode 100644 unittests/engines/libmufile_errno.c
+Vincent Fu (2):
+      Merge branch 'check_style_v2_wip' of https://github.com/swarnagh6/fio
+      ci: add a make style check for pull requests
+
+ .gitattributes           |   2 +
+ .github/workflows/ci.yml |  13 +++++
+ .gitlint                 |  18 ++++++
+ HOWTO.rst                | 112 +++++++++++++++++--------------------
+ Makefile                 |  13 ++++-
+ README.rst               |  44 +++++++++++++++
+ configure                |   2 +-
+ engines/xnvme.c          |  68 +++++++++++------------
+ fio.1                    | 114 ++++++++++++++------------------------
+ tools/check_style.py     | 140 +++++++++++++++++++++++++++++++++++++++++++++++
+ 10 files changed, 351 insertions(+), 175 deletions(-)
+ create mode 100644 .gitattributes
+ create mode 100644 .gitlint
+ create mode 100755 tools/check_style.py
 
 ---
 
 Diff of recent changes:
 
+diff --git a/.gitattributes b/.gitattributes
+new file mode 100644
+index 00000000..9576b855
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,2 @@
++*.c whitespace=indent-with-non-tab,tabwidth=8
++*.h whitespace=indent-with-non-tab,tabwidth=8
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index ff024d6a..a6a4841b 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -170,3 +170,16 @@ jobs:
+       run:  ${{matrix.shell}} ./ci/actions-smoke-test.sh
+     - name: Full test
+       run:  ${{matrix.shell}} ./ci/actions-full-test.sh
++
++  style:
++    if: github.event_name == 'pull_request'
++    runs-on: ubuntu-latest
++    steps:
++    - name: Checkout repo
++      uses: actions/checkout@v6
++      with:
++        fetch-depth: 0
++    - name: Install gitlint
++      run: pipx install 'gitlint-core[trusted-deps]==0.19.1'
++    - name: Style check
++      run: make style STYLE_FLAGS="--base ${{ github.event.pull_request.base.sha }}"
+diff --git a/.gitlint b/.gitlint
+new file mode 100644
+index 00000000..ccfe8392
+--- /dev/null
++++ b/.gitlint
+@@ -0,0 +1,18 @@
++[general]
++contrib = contrib-body-requires-signed-off-by
++ignore = title-trailing-punctuation,title-must-not-contain-word,title-min-length,body-min-length
++ignore-revert-commits = false
++regex-style-search = true
++
++[title-max-length]
++line-length = 72
++
++[body-max-line-length]
++line-length = 74
++
++[ignore-body-lines]
++regex = https?://|^\s|^[>$#]|^Fixes: |^[\w./-]+:\d+:|^[\w./-]+:[ \t]+\d+[ \t]+in[ \t]+\w+\(\)|^\d+(?: {2,}|\t)
++
++[ignore-by-title]
++regex = ^(Revert|Reapply) "
++ignore = title-max-length
 diff --git a/HOWTO.rst b/HOWTO.rst
-index 918cefc5..f2abd0a9 100644
+index f2abd0a9..52f66fb6 100644
 --- a/HOWTO.rst
 +++ b/HOWTO.rst
-@@ -2384,6 +2384,22 @@ I/O engine
+@@ -2416,8 +2416,9 @@ I/O engine
+ 		**xnvme**
+ 			I/O engine using the xNVMe C API, for NVMe devices. The xnvme engine provides
+ 			flexibility to access GNU/Linux Kernel NVMe driver via libaio, IOCTLs, io_uring,
+-			the SPDK NVMe driver, or your own custom NVMe driver. The xnvme engine includes
+-			engine specific options. (See https://xnvme.io).
++			the SPDK, libvfn or uPCIe user-space NVMe drivers, or your own custom NVMe
++			driver. Requires xNVMe v0.8.0 or later. The xnvme engine includes engine
++			specific options. (See https://xnvme.io).
  
- 			.. _ROCm hipFile API: https://rocm.docs.amd.com/projects/hip/en/latest/reference/hip_runtime_api/modules/file_apis.html
+ 		**libblkio**
+ 			Use the libblkio library
+@@ -3438,64 +3439,59 @@ with the caveat that when used on the command line, they must come after the
  
-+		**libmufile**
-+			Synchronous I/O for Moore Threads GPUs using the libmufile C API.
-+			``musa_io=mufile`` requests the mtfs direct-storage path;
-+			``musa_io=posix`` uses POSIX I/O and musaMemcpy as a control.
-+			This engine allocates its own buffers. Do not set
-+			:option:`iomem` or ``mem``. With ``musa_io=mufile``,
-+			:option:`bs` times :option:`iodepth` of GPU memory is
-+			registered with libmufile, and a registration larger
-+			than 16 MiB fails.
-+			See the ``Building with libmufile`` section in README.rst for
-+			installation prerequisites and tests, and the
-+			`Moore Threads developer portal`_ for vendor software and
-+			documentation. This ioengine defines engine specific options.
+ 	If set, stdout and stderr streams are redirected to files named from the job name. Default is true.
+ 
+-.. option:: xnvme_async=str : [xnvme]
++.. option:: xnvme_be=str : [xnvme]
 +
-+			.. _Moore Threads developer portal: https://developer.mthreads.com/
-+
- 		**dfs**
- 			I/O engine supporting asynchronous read and write operations to the
- 			DAOS File System (DFS) via libdfs.
-@@ -3324,10 +3340,11 @@ with the caveat that when used on the command line, they must come after the
- 	nbd+unix:///?socket=/tmp/socket
- 	nbds://tlshost/exportname
++	Select the xnvme backend configuration, which sets the async, sync,
++	admin and memory interfaces together. When not set, xnvme picks a
++	configuration matching the device. The configurations of Linux, named
++	after their async interface, by the filename they take:
  
--.. option:: gpu_dev_ids=str : [libcufile]
-+.. option:: gpu_dev_ids=str : [libcufile,libhipfile,libmufile]
- 
--	Specify the GPU IDs to use with CUDA. This is a colon-separated list of
--	int. GPUs are assigned to workers roundrobin. Default is 0.
-+	Specify the GPU IDs to use. This is a colon-separated list of int.
-+	GPUs are assigned to workers roundrobin. Default is 0.
-+	libcufile, libhipfile, and libmufile share this option.
- 
- .. option:: gpu_peer_access=str : [libcufile]
- 
-@@ -3358,11 +3375,6 @@ with the caveat that when used on the command line, they must come after the
- 		GPU to RAM before a write and copied from RAM to GPU after a
- 		read. :option:`verify` does not affect use of cudaMemcpy.
- 
--.. option:: gpu_dev_ids=str : [libhipfile]
+-	Select the xnvme async command interface. This can take these values.
 -
--	Specify the GPU IDs to use with ROCm. This is a colon-separated list of
--	int. GPUs are assigned to workers roundrobin. Default is 0.
+-	**emu**
+-		This is default and use to emulate asynchronous I/O by using a
+-		single thread to create a queue pair on top of a synchronous
+-		I/O interface using the NVMe driver IOCTL.
+-	**thrpool**
+-		Emulate an asynchronous I/O interface with a pool of userspace
+-		threads on top of a synchronous I/O interface using the NVMe
+-		driver IOCTL. By default four threads are used.
+-	**io_uring**
+-		Linux native asynchronous I/O interface which supports both
+-		direct and buffered I/O.
++	**io_uring**, **libaio**, **thrpool**, **emu**, **posix**
++		An NVMe namespace through its block device, such as
++		/dev/nvme0n1.
+ 	**io_uring_cmd**
+-		Fast Linux native asynchronous I/O interface for NVMe pass
+-		through commands. This only works with NVMe character device
+-		(/dev/ngXnY).
+-	**libaio**
+-		Use Linux aio for Asynchronous I/O.
+-	**posix**
+-		Use the posix asynchronous I/O interface to perform one or
+-		more I/O operations asynchronously.
+-	**vfio**
+-		Use the user-space VFIO-based backend, implemented using
+-		libvfn instead of SPDK.
+-	**nil**
+-		Do not transfer any data; just pretend to. This is mainly used
+-		for introspective performance evaluation.
++		An NVMe namespace through its character device, such as
++		/dev/ng0n1, with io_uring passthru.
++	**io_uring_bdev**, **libaio_bdev**, **thrpool_bdev**, **emu_bdev**
++		Any other block device, such as /dev/sda, through the block
++		layer.
++	**io_uring_file**, **libaio_file**, **thrpool_file**, **emu_file**
++		A regular file, named by its path.
++	**upcie**, **spdk**, **libvfn**
++		An NVMe controller through a user-space NVMe driver, named by its
++		PCI address with the colons escaped, such as 0000\\:01\\:00.0,
++		and the namespace by :option:`xnvme_dev_nsid`. **spdk** also
++		takes an NVMe over Fabrics target, such as 10.0.0.1\\:4420.
++		**libvfn** needs a libvfn newer than v5.1.0 when the kernel
++		provides VFIO device files (CONFIG_VFIO_DEVICE_CDEV).
++	**ramdisk_thrpool**, **ramdisk_emu**
++		A device in memory, named by its size, such as 1GB.
++
++	Instead of a configuration, :option:`xnvme_async`, :option:`xnvme_sync`
++	and :option:`xnvme_admin` can narrow the choice, alone or with a
++	platform name, such as **linux**. See
++	https://xnvme.io/background/backends/ for the configurations of
++	FreeBSD, macOS and Windows, and the interfaces of each.
+ 
+-.. option:: xnvme_sync=str : [xnvme]
++.. option:: xnvme_async=str : [xnvme]
+ 
+-	Select the xnvme synchronous command interface. This can take these values.
++	Select the xnvme async command interface. Rarely needed, see
++	:option:`xnvme_be`.
+ 
+-	**nvme**
+-		This is default and uses Linux NVMe Driver ioctl() for
+-		synchronous I/O.
+-	**psync**
+-		This supports regular as well as vectored pread() and pwrite()
+-		commands.
+-	**block**
+-		This is the same as psync except that it also supports zone
+-		management commands using Linux block layer IOCTLs.
++.. option:: xnvme_sync=str : [xnvme]
+ 
+-.. option:: xnvme_admin=str : [xnvme]
++	Select the xnvme synchronous command interface. Rarely needed, see
++	:option:`xnvme_be`.
+ 
+-	Select the xnvme admin command interface. This can take these values.
++.. option:: xnvme_admin=str : [xnvme]
+ 
+-	**nvme**
+-		This is default and uses linux NVMe Driver ioctl() for admin
+-		commands.
+-	**block**
+-		Use Linux Block Layer ioctl() and sysfs for admin commands.
++	Select the xnvme admin command interface. Rarely needed, see
++	:option:`xnvme_be`.
+ 
+ .. option:: xnvme_dev_nsid=int : [xnvme]
+ 
+-	xnvme namespace identifier for userspace NVMe driver, SPDK or vfio.
++	xnvme namespace identifier for userspace NVMe driver, SPDK, libvfn or
++	uPCIe.
+ 
+ .. option:: xnvme_dev_subnqn=str : [xnvme]
+ 
+@@ -3504,20 +3500,10 @@ with the caveat that when used on the command line, they must come after the
+ 
+ .. option:: xnvme_mem=str : [xnvme]
+ 
+-	Select the xnvme memory backend. This can take these values.
 -
- .. option:: rocm_io=str : [libhipfile]
+-	**posix**
+-		This is the default posix memory backend for linux NVMe driver.
+-	**hugepage**
+-		Use hugepages, instead of existing posix memory backend. The
+-		memory backend uses hugetlbfs. This require users to allocate
+-		hugepages, mount hugetlbfs and set an environment variable for
+-		XNVME_HUGETLB_PATH.
+-	**spdk**
+-		Uses SPDK's memory allocator.
+-	**vfio**
+-		Uses libvfn's memory allocator. This also specifies the use
+-		of libvfn backend instead of SPDK.
++	Select the xnvme memory backend. :option:`xnvme_be` sets it;
++	**hugepage** uses reserved hugepages instead, where the configuration
++	allows it. See https://xnvme.io/background/backends/ for the other
++	values.
  
- 	Specify the type of I/O to use with ROCm. Default is **hipfile**.
-@@ -3380,6 +3392,25 @@ with the caveat that when used on the command line, they must come after the
- 		GPU to RAM before a write and copied from RAM to GPU after a
- 		read. :option:`verify` does not affect use of hipMemcpy.
+ .. option:: xnvme_iovec=int : [xnvme]
  
-+.. option:: musa_io=str : [libmufile]
-+
-+	Specify the type of I/O to use with MUSA. Default is **mufile**.
-+
-+	**mufile**
-+		Use libmufile and mtfs to transfer data between a supported filesystem
-+		and GPU buffers. The direct path avoids host staging, but library
-+		compatibility mode may use it.
-+		If :option:`verify` is set, musaMemcpy copies verification data from
-+		RAM to GPU before a write and from GPU to RAM after a read.
-+		:option:`direct` must be 1. Use page-aligned file offsets and a
-+		:option:`bs` that is a multiple of the page size. With compatibility
-+		mode disabled, unaligned I/O fails with a libmufile error.
-+	**posix**
-+		Use POSIX I/O with a RAM buffer and musaMemcpy to model transfers
-+		between RAM and GPU. A GPU-to-RAM copy is performed before writes;
-+		a RAM-to-GPU copy is performed after reads. :option:`verify` does
-+		not change these control-path copies.
-+
- .. option:: nfs_url=str : [nfs]
- 
- 	URL in libnfs format, eg nfs://<server|ipv4|ipv6>/path[?arg=val[&arg=val]*]
 diff --git a/Makefile b/Makefile
-index 20db1a7d..5fa9960a 100644
+index 5fa9960a..a270e4c9 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -126,6 +126,10 @@ ifdef CONFIG_LIBHIPFILE
-   SOURCE += engines/libhipfile.c
-   SHARED_GPUACCEL_SOURCE = 1
+@@ -4,6 +4,8 @@ endif
+ 
+ VPATH := $(SRCDIR)
+ 
++PYTHON ?= python3
++
+ all: fio
+ 
+ config-host.mak: configure
+@@ -15,7 +17,7 @@ config-host.mak: configure
+ 	  sed -n "/.*Configured with/s/[^:]*: //p" "$@" | sh;	\
+ 	fi
+ 
+-ifneq ($(MAKECMDGOALS),clean)
++ifneq ($(filter-out clean style,$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)),)
+ include config-host.mak
  endif
-+ifdef CONFIG_LIBMUFILE
-+  SOURCE += engines/libmufile.c
-+  SHARED_GPUACCEL_SOURCE = 1
+ 
+@@ -315,7 +317,9 @@ endif
+ 
+ FIO-VERSION-FILE: FORCE
+ 	@$(SHELL) $(SRCDIR)/FIO-VERSION-GEN
++ifneq ($(filter-out style,$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)),)
+ -include FIO-VERSION-FILE
 +endif
- ifdef SHARED_GPUACCEL_SOURCE
-   SOURCE += engines/gpuaccel.c
+ 
+ override CFLAGS := -DFIO_VERSION='"$(FIO_VERSION)"' $(FIO_CFLAGS) $(CFLAGS)
+ 
+@@ -333,7 +337,9 @@ FIO_OBJS += lex.yy.o y.tab.o
+ GFIO_OBJS += lex.yy.o y.tab.o
  endif
-@@ -464,6 +468,7 @@ UT_OBJS += unittests/oslib/strlcat.o
- UT_OBJS += unittests/oslib/strndup.o
- UT_OBJS += unittests/oslib/strcasestr.o
- UT_OBJS += unittests/oslib/strsep.o
-+UT_OBJS += unittests/engines/libmufile_errno.o
- ifeq ($(CONFIG_TARGET_OS), Linux)
- UT_OBJS += unittests/cgroup.o
- endif
+ 
++ifneq ($(filter-out style,$(if $(MAKECMDGOALS),$(MAKECMDGOALS),all)),)
+ -include $(OBJS:.o=.d) $(T_OBJS:.o=.d) $(UT_OBJS:.o=.d)
++endif
+ 
+ T_SMALLOC_OBJS = t/stest.o
+ T_SMALLOC_OBJS += gettime.o fio_sem.o pshared.o smalloc.o t/log.o t/debug.o \
+@@ -680,6 +686,9 @@ doc: tools/plot/fio2gnuplot.1
+ 	@man -t tools/plot/fio2gnuplot.1 | ps2pdf - fio2gnuplot.pdf
+ 	@man -t tools/hist/fiologparser_hist.py.1 | ps2pdf - fiologparser_hist.pdf
+ 
++style:
++	@$(PYTHON) $(SRCDIR)/tools/check_style.py $(STYLE_FLAGS)
++
+ test: fio
+ 	./fio --minimal --thread --exitall_on_error --runtime=1s --name=nulltest --ioengine=null --rw=randrw --iodepth=2 --norandommap --random_generator=tausworthe64 --size=16T --name=verifyfstest --filename=fiotestfile.tmp --unlink=1 --rw=write --verify=crc32c --verify_state_save=0 --size=16K
+ 
+@@ -718,4 +727,4 @@ endif
+ 	$(INSTALL) -m 755 -d $(DESTDIR)$(sharedir)
+ 	$(INSTALL) -m 644 $(SRCDIR)/tools/plot/*gpm $(DESTDIR)$(sharedir)/
+ 
+-.PHONY: test fulltest
++.PHONY: test fulltest style
 diff --git a/README.rst b/README.rst
-index e484efde..35cf039e 100644
+index 35cf039e..42ae50dd 100644
 --- a/README.rst
 +++ b/README.rst
-@@ -170,6 +170,38 @@ are detected on the system. For Ubuntu, these packages are libcurl4-openssl-dev
- and libssl-dev.
+@@ -44,6 +44,50 @@ reason, either one of these is safe to use as a backup:
+ 	https://github.com/axboe/fio.git
  
  
-+Building with libmufile
-+~~~~~~~~~~~~~~~~~~~~~~~
++Style checks
++------------
 +
-+The optional ``libmufile`` engine requires Linux, MUSA runtime development
-+headers and libraries, and libmufile >= 1.1.0. Runtime use requires a supported
-+Moore Threads GPU and driver; direct mode also requires compatible mtfs and
-+filesystem support. Obtain matching packages and installation instructions from the
-+`Moore Threads developer portal <https://developer.mthreads.com/>`_.
++Before sending a patch, check your changes for style issues.
++This does not build fio and needs only Python 3 and Git::
 +
-+Configure requires pkg-config metadata supplying both libmufile and MUSA
-+compiler/linker flags. For a nonstandard prefix, set ``PKG_CONFIG_PATH`` to the
-+directory containing ``libmufile.pc``. Missing metadata, an unsupported library
-+version or missing link dependencies cause an explicit enable request to fail::
++	$ make style
++	$ make style STYLE_FLAGS="--staged"
++	$ make style STYLE_FLAGS="--base HEAD~3"
 +
-+ $ ./configure --enable-libmufile
-+ $ make
-+ $ ./fio --enghelp=libmufile
++By default, commits and uncommitted changes to tracked files are compared
++with the merge-base of ``HEAD`` and ``origin/master``. Use ``--staged`` to
++check only the index, or ``--base <commit>`` to compare with another commit.
 +
-+Configuration does not execute GPU calls. The engine is disabled unless
-+explicitly enabled; ensure the runtime loader can find the installed libraries.
-+See HOWTO.rst for engine options and buffer ownership restrictions.
++Only ``.c`` and ``.h`` files are checked for whitespace. ``make style`` runs
++``git diff --check`` to report whitespace errors and conflict markers on
++changed lines. ``.gitattributes`` requires tab indentation with a tab width
++of eight columns.
 +
-+The manual hardware smoke test is ``t/libmufile-smoke.sh``. It skips unless
-+the engine is built and both ``FIO_DIR`` and ``GPU_DEV_IDS`` are set. Use a
-+writable directory on a supported filesystem::
++When installed, ``gitlint`` also checks commit messages in ``<base>..HEAD``,
++and the ``--staged`` option affects only whitespace checks. The ``.gitlint``
++configuration limits titles to 72 characters, requires an empty second line,
++limits body lines to 74 characters and requires a ``Signed-off-by`` trailer.
++Titles starting with ``Revert "`` or ``Reapply "`` are exempt from the title
++length limit only.
 +
-+ $ FIO_DIR=/path/to/test-storage GPU_DEV_IDS=0 sh t/libmufile-smoke.sh
++Body lines in commit messages are ignored if they contain HTTP or HTTPS URLs
++or start with whitespace, quote markers, shell prompts, ``Fixes:`` trailers
++or compiler locations. Coverity location headers are also ignored, as are
++numbered source lines whose number is followed by at least two spaces or a
++tab.
 +
-+Both paths run the same workload. The default size writes 16 GiB. Set
-+``LIBMUFILE_SMOKE_SIZE`` to a smaller per-thread size when less space is free.
++Missing ``gitlint`` is reported as a skip. Use ``--no-gitlint`` to
++disable commit-message checks::
 +
++	$ make style STYLE_FLAGS="--no-gitlint"
 +
- Windows
- ~~~~~~~
++The summary reports ``PASS`` or ``FAIL`` for whitespace checks and ``PASS`` or
++``FAIL`` or ``SKIP`` for gitlint.
++``python3 tools/check_style.py`` returns the exit status 0 = pass, 1 =
++whitespace or commit-message violations, 2 = tool or Git error.
++``make style`` returns 0 on success and 2 on any failure as GNU Make does
++for a failure.
++
+ Mailing list
+ ------------
  
 diff --git a/configure b/configure
-index fe3d8784..1c93813e 100755
+index 1c93813e..e16fa001 100755
 --- a/configure
 +++ b/configure
-@@ -183,6 +183,7 @@ cuda="no"
- cuda13="no"
- libcufile="no"
- libhipfile="no"
-+libmufile="no"
- disable_lex=""
- disable_pmem="no"
- disable_native="no"
-@@ -258,6 +259,8 @@ for opt do
-   ;;
-   --enable-libhipfile) libhipfile="yes"
-   ;;
-+  --enable-libmufile) libmufile="yes"
-+  ;;
-   --disable-native) disable_native="yes"
-   ;;
-   --with-ime=*) ime_path="$optarg"
-@@ -330,6 +333,7 @@ if test "$show_help" = "yes" ; then
-   echo "--enable-cuda           Enable GPUDirect RDMA support"
-   echo "--enable-libcufile      Enable GPUDirect Storage cuFile support"
-   echo "--enable-libhipfile     Enable ROCm hipFile support"
-+  echo "--enable-libmufile      Enable Moore Threads libmufile support"
-   echo "--disable-native        Don't build for native host"
-   echo "--with-ime=             Install path for DDN's Infinite Memory Engine"
-   echo "--enable-libiscsi       Enable iscsi support"
-@@ -3001,6 +3005,45 @@ EOF
- fi
- print_config "libhipfile" "$libhipfile"
- 
-+##########################################
-+# libmufile probe
-+if test "$libmufile" != "no" ; then
-+  if ! pkg-config --exists libmufile > /dev/null 2>&1; then
-+    feature_not_found "libmufile" "pkg-config metadata for libmufile >= 1.1.0"
-+  fi
-+  if ! check_min_lib_version libmufile 1.1.0; then
-+    feature_not_found "libmufile" "libmufile >= 1.1.0"
-+  fi
-+  MUFILE_CFLAGS=$(pkg-config --cflags libmufile)
-+  MUFILE_LIBS=$(pkg-config --libs libmufile)
-+  cat > $TMPC << EOF
-+#include <mufile/mufile_c.h>
-+#include <musa_runtime.h>
-+int main(void) {
-+  unsigned int major = 0, minor = 0, patch = 0;
-+  void *buf = NULL;
-+  MUfileError_t status = { 0 };
-+  muFileGetAbiVersion(&major, &minor, &patch);
-+  muFileGetErrorStringC(status);
-+  muFileRead(NULL, NULL, 0, 0, 0);
-+  muFileWrite(NULL, NULL, 0, 0, 0);
-+  musaMalloc(&buf, 0);
-+  return 0;
-+}
-+EOF
-+  if compile_prog "$MUFILE_CFLAGS" "$MUFILE_LIBS" "libmufile probe"; then
-+    libmufile="yes"
-+    CFLAGS="$MUFILE_CFLAGS $CFLAGS"
-+    LIBS="$MUFILE_LIBS $LIBS"
-+  else
-+    if test "$libmufile" = "yes" ; then
-+      feature_not_found "libmufile" "libmufile >= 1.1.0 and libmusart"
-+    fi
-+    libmufile="no"
-+  fi
-+fi
-+print_config "libmufile" "$libmufile"
-+
+@@ -2829,7 +2829,7 @@ print_config "BSG uring command support" "$bsg_uring_cmd"
  ##########################################
- # cuda 13 probe
- if test "$cuda" != "no" || test "$libcufile" != "no"; then
-@@ -3525,6 +3568,9 @@ fi
- if test "$libhipfile" = "yes" ; then
-   output_sym "CONFIG_LIBHIPFILE"
- fi
-+if test "$libmufile" = "yes" ; then
-+  output_sym "CONFIG_LIBMUFILE"
-+fi
- if test "$cuda13" = "yes" ; then
-   output_sym "CONFIG_CUDA13"
- fi
-diff --git a/engines/gpuaccel.c b/engines/gpuaccel.c
-index 1b4a9dfb..c0b8e052 100644
---- a/engines/gpuaccel.c
-+++ b/engines/gpuaccel.c
-@@ -589,7 +589,11 @@ int fio_gpuaccel_iomem_alloc(struct thread_data *td, size_t total_mem)
- 			goto exit_error;
- 	}
- 	if (o->io_mode == IO_DIRECT) {
--		rc = be->buf_register(o->gpu_mem_ptr, total_mem);
-+		size_t register_size = total_mem;
-+
-+		if (be->buf_register_size)
-+			register_size = be->buf_register_size(td, total_mem);
-+		rc = be->buf_register(o->gpu_mem_ptr, register_size);
- 		if (rc != 0)
- 			goto exit_error;
- 	}
-diff --git a/engines/gpuaccel.h b/engines/gpuaccel.h
-index 0839d49c..51961f29 100644
---- a/engines/gpuaccel.h
-+++ b/engines/gpuaccel.h
-@@ -46,6 +46,12 @@ struct gpuaccel_backend {
- 	int (*file_handle_register)(int fd, void **handle);
- 	void (*file_handle_deregister)(void *handle);
+ # Check if we have xnvme
+ if test "$xnvme" != "no" ; then
+-  if check_min_lib_version xnvme 0.7.4; then
++  if check_min_lib_version xnvme 0.8.0; then
+     xnvme="yes"
+     xnvme_cflags=$(pkg-config --cflags xnvme)
+     xnvme_libs=$(pkg-config --libs xnvme)
+diff --git a/engines/xnvme.c b/engines/xnvme.c
+index 5f1af78d..3655462b 100644
+--- a/engines/xnvme.c
++++ b/engines/xnvme.c
+@@ -61,7 +61,7 @@ struct xnvme_fioe_data {
+ 	uint64_t nallocated;
  
-+	/*
-+	 * Optional. NULL registers the allocation size, including the tail
-+	 * added by allocate_io_mem(). A backend sets this when that tail
-+	 * must not be registered.
-+	 */
-+	size_t (*buf_register_size)(struct thread_data *td, size_t size);
- 	int (*buf_register)(void *mem, size_t size);
- 	void (*buf_deregister)(void *mem);
+ 	struct iovec *iovec;
+-	struct iovec *md_iovec;
++	uint8_t _pad[8];
  
-diff --git a/engines/libmufile.c b/engines/libmufile.c
-new file mode 100644
-index 00000000..8e51f1f3
---- /dev/null
-+++ b/engines/libmufile.c
-@@ -0,0 +1,323 @@
-+/*
-+ * License: GPLv2, see COPYING.
-+ *
-+ * libmufile engine
-+ *
-+ * Synchronous fio backend for Moore Threads libmufile. The queue, buffer
-+ * lifetime, and GPU id rotation live in gpuaccel.c. This file only adapts
-+ * the MUSA / muFile calls to struct gpuaccel_backend.
-+ */
+ 	struct xnvme_fioe_fwrap files[];
+ };
+@@ -132,7 +132,7 @@ static struct fio_option options[] = {
+ 		.lname = "xNVMe Backend",
+ 		.type = FIO_OPT_STR_STORE,
+ 		.off1 = offsetof(struct xnvme_fioe_options, xnvme_be),
+-		.help = "Select xNVMe backend [spdk,linux,fbsd]",
++		.help = "Select xNVMe backend configuration, e.g. io_uring, spdk, libvfn, upcie",
+ 		.category = FIO_OPT_C_ENGINE,
+ 		.group = FIO_OPT_G_XNVME,
+ 	},
+@@ -151,7 +151,7 @@ static struct fio_option options[] = {
+ 		.type = FIO_OPT_STR_STORE,
+ 		.off1 = offsetof(struct xnvme_fioe_options, xnvme_async),
+ 		.help = "Select xNVMe async. interface: "
+-			"[emu,thrpool,io_uring,io_uring_cmd,libaio,posix,vfio,nil]",
++			"[emu,thrpool,io_uring,io_uring_cmd,libaio,posix,libvfn,upcie,nil]",
+ 		.category = FIO_OPT_C_ENGINE,
+ 		.group = FIO_OPT_G_XNVME,
+ 	},
+@@ -287,7 +287,9 @@ static void cb_pool(struct xnvme_cmd_ctx *ctx, void *cb_arg)
+ static struct xnvme_opts xnvme_opts_from_fioe(struct thread_data *td)
+ {
+ 	struct xnvme_fioe_options *o = td->eo;
+-	struct xnvme_opts opts = xnvme_opts_default();
++	struct xnvme_opts opts = { 0 };
 +
-+#include <errno.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <pthread.h>
++	xnvme_opts_set_defaults(&opts);
+ 
+ 	opts.nsid = o->xnvme_dev_nsid;
+ 	opts.subnqn = o->xnvme_dev_subnqn;
+@@ -341,7 +343,6 @@ static void xnvme_fioe_cleanup(struct thread_data *td)
+ 
+ 	free(xd->iocq);
+ 	free(xd->iovec);
+-	free(xd->md_iovec);
+ 	free(xd);
+ 	td->io_ops_data = NULL;
+ }
+@@ -520,17 +521,6 @@ static int xnvme_fioe_init(struct thread_data *td)
+ 		}
+ 	}
+ 
+-	if (o->xnvme_iovec && o->md_per_io_size) {
+-		xd->md_iovec = calloc(td->o.iodepth, sizeof(*xd->md_iovec));
+-		if (!xd->md_iovec) {
+-			free(xd->iocq);
+-			free(xd->iovec);
+-			free(xd);
+-			log_err("ioeng->init(): !calloc(xd->md_iovec), err(%d)\n", errno);
+-			return 1;
+-		}
+-	}
+-
+ 	xd->prev = -1;
+ 	td->io_ops_data = xd;
+ 
+@@ -538,7 +528,7 @@ static int xnvme_fioe_init(struct thread_data *td)
+ 	{
+ 		if (_dev_open(td, f)) {
+ 			/*
+-			 * Note: We are not freeing xd, iocq, iovec and md_iovec.
++			 * Note: We are not freeing xd, iocq and iovec.
+ 			 * This will be done as part of cleanup routine.
+ 			 */
+ 			log_err("ioeng->init(): failed; _dev_open(%s)\n", f->file_name);
+@@ -692,9 +682,8 @@ static int xnvme_fioe_getevents(struct thread_data *td, unsigned int min, unsign
+ 					break;
+ 
+ 				default:
+-					log_err("ioeng->getevents(): unhandled IO error\n");
+-					assert(false);
+-					return 0;
++					log_err("ioeng->getevents(): xnvme_queue_poke(), err(%d)\n", err);
++					return err;
+ 				}
+ 			}
+ 			if (xd->completed >= min) {
+@@ -748,6 +737,8 @@ static enum fio_q_status xnvme_fioe_queue(struct thread_data *td, struct io_u *i
+ 	}
+ 
+ 	ctx = xnvme_queue_get_cmd_ctx(fwrap->queue);
++	if (!ctx)
++		return FIO_Q_BUSY;
+ 	ctx->async.cb_arg = io_u;
+ 
+ 	ctx->cmd.common.nsid = nsid;
+@@ -772,7 +763,6 @@ static enum fio_q_status xnvme_fioe_queue(struct thread_data *td, struct io_u *i
+ 		xnvme_queue_put_cmd_ctx(ctx->async.queue, ctx);
+ 
+ 		io_u->error = ENOSYS;
+-		assert(false);
+ 		return FIO_Q_COMPLETED;
+ 	}
+ 
+@@ -835,14 +825,12 @@ static enum fio_q_status xnvme_fioe_queue(struct thread_data *td, struct io_u *i
+ 		xd->iovec[io_u->index].iov_base = io_u->xfer_buf;
+ 		xd->iovec[io_u->index].iov_len = io_u->xfer_buflen;
+ 		if (fwrap->md_nbytes && fwrap->lba_pow2) {
+-			xd->md_iovec[io_u->index].iov_base = fio_req->md_buf;
+-			xd->md_iovec[io_u->index].iov_len = fwrap->md_nbytes * (nlb + 1);
+-			err = xnvme_cmd_passv(ctx, &xd->iovec[io_u->index], 1, io_u->xfer_buflen,
+-					      &xd->md_iovec[io_u->index], 1,
+-					      fwrap->md_nbytes * (nlb + 1));
++			err = xnvme_cmd_pass_iov(ctx, &xd->iovec[io_u->index], 1,
++						 io_u->xfer_buflen, fio_req->md_buf,
++						 fwrap->md_nbytes * (nlb + 1));
+ 		} else {
+-			err = xnvme_cmd_passv(ctx, &xd->iovec[io_u->index], 1, io_u->xfer_buflen,
+-					      NULL, 0, 0);
++			err = xnvme_cmd_pass_iov(ctx, &xd->iovec[io_u->index], 1,
++						 io_u->xfer_buflen, NULL, 0);
+ 		}
+ 	} else {
+ 		if (fwrap->md_nbytes && fwrap->lba_pow2)
+@@ -866,7 +854,6 @@ static enum fio_q_status xnvme_fioe_queue(struct thread_data *td, struct io_u *i
+ 		xnvme_queue_put_cmd_ctx(ctx->async.queue, ctx);
+ 
+ 		io_u->error = abs(err);
+-		assert(false);
+ 		return FIO_Q_COMPLETED;
+ 	}
+ }
+@@ -1106,7 +1093,14 @@ static int xnvme_fioe_report_zones(struct thread_data *td, struct fio_file *f, u
+ 
+ 	/* Transform the zone-report */
+ 	for (uint32_t idx = 0; idx < rprt->nentries; ++idx) {
+-		struct xnvme_spec_znd_descr *descr = XNVME_ZND_REPORT_DESCR(rprt, idx);
++		struct xnvme_spec_znd_descr *descr = NULL;
 +
-+#include <mufile/mufile_c.h>
-+#include <musa_runtime.h>
++		err = xnvme_znd_report_get_descr(rprt, idx, &descr, NULL);
++		if (err) {
++			log_err("ioeng->report_zones(%s): xnvme_znd_report_get_descr(), err(%d)\n",
++				f->file_name, err);
++			goto exit;
++		}
+ 
+ 		zbdz[idx].start = descr->zslba << ssw;
+ 		zbdz[idx].len = lbafe->zsze << ssw;
+@@ -1217,7 +1211,9 @@ static int xnvme_fioe_reset_wp(struct thread_data *td, struct fio_file *f, uint6
+ 	dprint(FD_ZBD, "first: 0x%lx, last: 0x%lx\n", first, last);
+ 
+ 	for (uint64_t zslba = first; zslba < last; zslba += geo->nsect) {
+-		struct xnvme_cmd_ctx ctx = xnvme_cmd_ctx_from_dev(dev);
++		struct xnvme_cmd_ctx ctx = { 0 };
 +
-+#include "../fio.h"
-+#include "../optgroup.h"
-+#include "gpuaccel.h"
-+#include "libmufile_errno.h"
-+
-+struct fio_libmufile_data {
-+	MUFileDescr_t descr;
-+	MUFileHandle_t fh;
-+};
-+
-+static struct fio_option options[] = {
-+	{
-+		.name     = "gpu_dev_ids",
-+		.lname    = "libmufile engine gpu dev ids",
-+		.type     = FIO_OPT_STR_STORE,
-+		.off1     = offsetof(struct gpuaccel_options, gpu_ids),
-+		.help     = "GPU IDs, one per subjob, separated by " GPU_ID_SEP,
-+		.category = FIO_OPT_C_ENGINE,
-+		.group    = FIO_OPT_G_LIBMUFILE,
-+	},
-+	{
-+		.name     = "musa_io",
-+		.lname    = "libmufile io mode",
-+		.type     = FIO_OPT_STR,
-+		.off1     = offsetof(struct gpuaccel_options, io_mode),
-+		.help     = "Type of I/O to use with MUSA",
-+		.def      = "mufile",
-+		.posval   = {
-+			{ .ival = "mufile",
-+			  .oval = IO_DIRECT,
-+			  .help = "libmufile mtfs path" },
-+			{ .ival = "posix",
-+			  .oval = IO_POSIX,
-+			  .help = "POSIX I/O" },
-+		},
-+		.category = FIO_OPT_C_ENGINE,
-+		.group    = FIO_OPT_G_LIBMUFILE,
-+	},
-+	{
-+		.name = NULL,
-+	},
-+};
-+
-+static int libmufile_check_runtime(musaError_t res, const char *fn)
-+{
-+	if (res != musaSuccess) {
-+		log_err("musa runtime api call failed %s : err=%d:%s\n",
-+			fn, (int)res, musaGetErrorName(res));
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static const char *libmufile_status_string(MUfileError_t st)
-+{
-+	const char *str;
-+
-+	if (!libmufile_error_code_is_valid(st.err, MU_FILE_MAX_ERROR))
-+		return "unknown";
-+	str = muFileGetErrorStringC(st);
-+	return str ? str : "unknown";
-+}
-+
-+static int libmufile_driver_open(void)
-+{
-+	MUfileError_t status = muFileDriverOpen();
-+
-+	if (status.err != MU_FILE_SUCCESS) {
-+		log_err("muFileDriverOpen: err=%d:%s\n", status.err,
-+			libmufile_status_string(status));
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static void libmufile_driver_close(void)
-+{
-+	muFileDriverClose();
-+}
-+
-+static int libmufile_set_device(int gpu_id)
-+{
-+	return libmufile_check_runtime(musaSetDevice(gpu_id), "musaSetDevice");
-+}
-+
-+/*
-+ * Round allocation and registration lengths up to 256 KiB. This is fio's
-+ * length policy. libmufile requires the base and the length to be multiples
-+ * of the host page size, and it rejects a registration longer than 16 MiB.
-+ */
-+#define LIBMUFILE_BUF_ALIGN (256 * 1024)
-+
-+static size_t libmufile_align_size(size_t size)
-+{
-+	return (size + LIBMUFILE_BUF_ALIGN - 1) &
-+	       ~(size_t)(LIBMUFILE_BUF_ALIGN - 1);
-+}
-+
-+static int libmufile_malloc(void **mem, size_t size)
-+{
-+	size_t alloc_size = libmufile_align_size(size);
-+
-+	/*
-+	 * alloc_size is the byte count. This path does not inspect the
-+	 * pointer. libmufile requires host-page alignment of the base;
-+	 * the 256 KiB round-up is fio's length policy.
-+	 */
-+	return libmufile_check_runtime(musaMalloc(mem, alloc_size),
-+				       "musaMalloc");
-+}
-+
-+static int libmufile_free(void *mem)
-+{
-+	return libmufile_check_runtime(musaFree(mem), "musaFree");
-+}
-+
-+static int libmufile_memset(void *mem, int value, size_t size)
-+{
-+	return libmufile_check_runtime(musaMemset(mem, value, size), "musaMemset");
-+}
-+
-+static int libmufile_memcpy(void *dst, const void *src, size_t size, int direction)
-+{
-+	enum musaMemcpyKind kind;
-+
-+	switch (direction) {
-+	case MEMCPY_DIRECTION_H2D:
-+		kind = musaMemcpyHostToDevice;
-+		break;
-+	case MEMCPY_DIRECTION_D2H:
-+		kind = musaMemcpyDeviceToHost;
-+		break;
-+	default:
-+		return -1;
-+	}
-+	return libmufile_check_runtime(musaMemcpy(dst, src, size, kind),
-+				       "musaMemcpy");
-+}
-+
-+static int libmufile_stream_sync(void)
-+{
-+	return libmufile_check_runtime(musaStreamSynchronize(NULL),
-+				       "musaStreamSynchronize");
-+}
-+
-+static int libmufile_file_handle_register(int fd, void **handle)
-+{
-+	struct fio_libmufile_data *fmd;
-+	MUfileError_t status;
-+
-+	fmd = calloc(1, sizeof(*fmd));
-+	if (!fmd)
-+		return ENOMEM;
-+
-+	fmd->descr.handle.fd = fd;
-+	fmd->descr.type = MU_FILE_HANDLE_TYPE_OPAQUE_FD;
-+	status = muFileHandleRegister(&fmd->fh, &fmd->descr);
-+	if (status.err != MU_FILE_SUCCESS) {
-+		log_err("muFileHandleRegister: err=%d:%s\n", status.err,
-+			libmufile_status_string(status));
-+		free(fmd);
-+		return EINVAL;
-+	}
-+
-+	*handle = fmd;
-+	return 0;
-+}
-+
-+static void libmufile_file_handle_deregister(void *handle)
-+{
-+	struct fio_libmufile_data *fmd = handle;
-+
-+	muFileHandleDeregister(fmd->fh);
-+	free(fmd);
-+}
-+
-+static size_t libmufile_buf_register_size(struct thread_data *td, size_t size)
-+{
-+	/*
-+	 * allocate_io_mem() adds a host-page tail when O_DIRECT or
-+	 * mem_align is set, and that padded length arrives here as size.
-+	 * libmufile rejects a length that is not a multiple of the host
-+	 * page size or is above 16 MiB. On a 16 MiB span the tail exceeds
-+	 * that limit, and rounding the padded length up to 256 KiB makes
-+	 * the overshoot larger. The GPU buffer is indexed by io_u, so
-+	 * register only the maximum read or write block times iodepth.
-+	 * libmufile_buf_register() then applies fio's 256 KiB round-up.
-+	 * A 16 MiB span therefore registers as 16 MiB, not 16 MiB plus
-+	 * the host tail.
-+	 */
-+	(void)size;
-+
-+	return td_max_rw_bs(td) * (size_t)td->o.iodepth;
-+}
-+
-+static int libmufile_buf_register(void *mem, size_t size)
-+{
-+	MUfileError_t status = muFileBufRegister(mem, libmufile_align_size(size),
-+						 0);
-+
-+	if (status.err != MU_FILE_SUCCESS) {
-+		log_err("muFileBufRegister: err=%d:%s\n", status.err,
-+			libmufile_status_string(status));
-+		return -1;
-+	}
-+	return 0;
-+}
-+
-+static void libmufile_buf_deregister(void *mem)
-+{
-+	muFileBufDeregister(mem);
-+}
-+
-+static ssize_t libmufile_read(void *handle, void *mem, size_t size,
-+			      unsigned long long file_offset, size_t mem_offset)
-+{
-+	struct fio_libmufile_data *fmd = handle;
-+
-+	return libmufile_translate_return(
-+		muFileRead(fmd->fh, mem, size, (off_t)file_offset, (off_t)mem_offset));
-+}
-+
-+static ssize_t libmufile_write(void *handle, const void *mem, size_t size,
-+			       unsigned long long file_offset, size_t mem_offset)
-+{
-+	struct fio_libmufile_data *fmd = handle;
-+
-+	return libmufile_translate_return(
-+		muFileWrite(fmd->fh, (void *)mem, size, (off_t)file_offset, (off_t)mem_offset));
-+}
-+
-+static const char *libmufile_op_error_string(int error_code)
-+{
-+	MUfileError_t status = { 0 };
-+
-+	status.err = libmufile_translate_error_code(error_code);
-+	return libmufile_status_string(status);
-+}
-+
-+static int running;
-+static int initialized;
-+static pthread_mutex_t running_lock = PTHREAD_MUTEX_INITIALIZER;
-+
-+static const struct gpuaccel_backend libmufile_backend = {
-+	.name = "mufile",
-+	.sync_after_posix_write_copy = 0,
-+	.sync_after_verify_read_copy = 0,
-+	.sync_after_memset = 0,
-+	.running = &running,
-+	.initialized = &initialized,
-+	.running_lock = &running_lock,
-+	.driver_open = libmufile_driver_open,
-+	.driver_close = libmufile_driver_close,
-+	.set_device = libmufile_set_device,
-+	.malloc = libmufile_malloc,
-+	.free = libmufile_free,
-+	.memset = libmufile_memset,
-+	.memcpy = libmufile_memcpy,
-+	.stream_sync = libmufile_stream_sync,
-+	.file_handle_register = libmufile_file_handle_register,
-+	.file_handle_deregister = libmufile_file_handle_deregister,
-+	.buf_register_size = libmufile_buf_register_size,
-+	.buf_register = libmufile_buf_register,
-+	.buf_deregister = libmufile_buf_deregister,
-+	.read = libmufile_read,
-+	.write = libmufile_write,
-+	.op_error_string = libmufile_op_error_string,
-+};
-+
-+static int fio_libmufile_init(struct thread_data *td)
-+{
-+	struct gpuaccel_options *o = td->eo;
-+
-+	compiletime_assert(MU_FILE_DRIVER_NOT_INITIALIZED == 1,
-+			   "libmufile errno alias assumes error 1");
-+	o->backend = &libmufile_backend;
-+	return fio_gpuaccel_init(td);
-+}
-+
-+FIO_STATIC struct ioengine_ops libmufile = {
-+	.name               = "libmufile",
-+	.version            = FIO_IOOPS_VERSION,
-+	.init               = fio_libmufile_init,
-+	.queue              = fio_gpuaccel_queue,
-+	.get_file_size      = generic_get_file_size,
-+	.open_file          = fio_gpuaccel_open_file,
-+	.close_file         = fio_gpuaccel_close_file,
-+	.iomem_alloc        = fio_gpuaccel_iomem_alloc,
-+	.iomem_free         = fio_gpuaccel_iomem_free,
-+	.cleanup            = fio_gpuaccel_cleanup,
-+	.flags              = FIO_SYNCIO,
-+	.options            = options,
-+	.option_struct_size = sizeof(struct gpuaccel_options),
-+};
-+
-+void fio_init fio_libmufile_register(void)
-+{
-+	register_ioengine(&libmufile);
-+}
-+
-+void fio_exit fio_libmufile_unregister(void)
-+{
-+	unregister_ioengine(&libmufile);
-+}
-diff --git a/engines/libmufile_errno.h b/engines/libmufile_errno.h
-new file mode 100644
-index 00000000..1ba758cc
---- /dev/null
-+++ b/engines/libmufile_errno.h
-@@ -0,0 +1,34 @@
-+#ifndef FIO_LIBMUFILE_ERRNO_H
-+#define FIO_LIBMUFILE_ERRNO_H
-+
-+#include <sys/types.h>
-+
-+/*
-+ * gpuaccel treats exactly -1 as errno. muFileRead/muFileWrite return
-+ * -MUfileOpError, and MU_FILE_DRIVER_NOT_INITIALIZED is 1, so a raw
-+ * -1 is a library error. Shift that one value out of the sentinel.
-+ */
-+#define LIBMUFILE_ERR_ALIAS 1000
-+
-+static inline int libmufile_error_code_is_valid(int error_code, int max_error)
-+{
-+	return error_code >= 0 && error_code < max_error;
-+}
-+
-+static inline ssize_t libmufile_translate_return(ssize_t n)
-+{
-+	if (n >= 0)
-+		return n;
-+	if (n == -1)
-+		return -(ssize_t)(1 + LIBMUFILE_ERR_ALIAS);
-+	return n;
-+}
-+
-+static inline int libmufile_translate_error_code(int error_code)
-+{
-+	if (error_code == 1 + LIBMUFILE_ERR_ALIAS)
-+		return 1;
-+	return error_code;
-+}
-+
-+#endif
-diff --git a/examples/libmufile-mufile.fio b/examples/libmufile-mufile.fio
-new file mode 100644
-index 00000000..4c79cc5f
---- /dev/null
-+++ b/examples/libmufile-mufile.fio
-@@ -0,0 +1,45 @@
-+# Example libmufile job, using mufile I/O
-+#
-+# Required environment variables:
-+#     GPU_DEV_IDS : refer to option 'gpu_dev_ids'
-+#     FIO_DIR     : 'directory'. This job uses musa_io=mufile, so path(s) must
-+#                   point to an mtfs-supported filesystem: NVMe, NFS over RDMA,
-+#                   or Lustre
-+#
-+# 'direct' and 'size' differ from libmufile-posix.fio. Compare the paths with
-+# t/libmufile-smoke.sh.
-+[global]
-+ioengine=libmufile
-+directory=${FIO_DIR}
-+gpu_dev_ids=${GPU_DEV_IDS}
-+musa_io=mufile
-+# 'direct' must be 1 when using musa_io=mufile
-+direct=1
-+# 'bs' must be a multiple of the page size
-+bs=1m
-+size=64m
-+numjobs=16
-+# musaMalloc fails when too many processes attach to one GPU, use threads
-+thread
-+# Do not leave verify-state files in the current directory.
-+verify_state_save=0
-+
-+[read]
-+rw=read
-+
-+[write]
-+rw=write
-+
-+[randread]
-+rw=randread
-+
-+[randwrite]
-+rw=randwrite
-+
-+[verify]
-+rw=write
-+verify=md5
-+
-+[randverify]
-+rw=randwrite
-+verify=md5
-diff --git a/examples/libmufile-posix.fio b/examples/libmufile-posix.fio
-new file mode 100644
-index 00000000..5608b67a
---- /dev/null
-+++ b/examples/libmufile-posix.fio
-@@ -0,0 +1,45 @@
-+# Example libmufile job, using POSIX I/O
-+#
-+# Required environment variables:
-+#     GPU_DEV_IDS : refer to option 'gpu_dev_ids'
-+#     FIO_DIR     : 'directory'. musa_io=posix, so the path(s) may point to
-+#                   any POSIX filesystem(s)
-+#
-+# musa_io=posix does not register the fd with mtfs. pread/pwrite use the
-+# CPU buffer; musaMemcpy accounts for the bounce that a non-GDS app would pay.
-+# 'direct' and 'size' differ from libmufile-mufile.fio. Compare the paths with
-+# t/libmufile-smoke.sh.
-+[global]
-+ioengine=libmufile
-+directory=${FIO_DIR}
-+gpu_dev_ids=${GPU_DEV_IDS}
-+musa_io=posix
-+# 'direct' may be 1 or 0 when using musa_io=posix
-+direct=0
-+bs=1m
-+size=1G
-+numjobs=16
-+# musaMalloc fails when too many processes attach to one GPU, use threads
-+thread
-+# Do not leave verify-state files in the current directory.
-+verify_state_save=0
-+
-+[read]
-+rw=read
-+
-+[write]
-+rw=write
-+
-+[randread]
-+rw=randread
-+
-+[randwrite]
-+rw=randwrite
-+
-+[verify]
-+rw=write
-+verify=md5
-+
-+[randverify]
-+rw=randwrite
-+verify=md5
++		xnvme_dev_get_cmd_ctx(dev, &ctx);
+ 
+ 		if (zslba >= (geo->nsect * geo->nzone)) {
+ 			log_err("ioeng->reset_wp(): out-of-bounds\n");
+@@ -1229,7 +1225,8 @@ static int xnvme_fioe_reset_wp(struct thread_data *td, struct fio_file *f, uint6
+ 					  XNVME_SPEC_ZND_CMD_MGMT_SEND_RESET, 0x0, NULL);
+ 		if (err || xnvme_cmd_ctx_cpl_status(&ctx)) {
+ 			err = err ? err : -EIO;
+-			log_err("ioeng->reset_wp(): err(%d), sc(%d)", err, ctx.cpl.status.sc);
++			log_err("ioeng->reset_wp(): err(%d), sc(%d)\n", err,
++				(int)xnvme_bits_get(ctx.cpl.status, XNVME_SPEC_CQE_STATUS_SC));
+ 			goto exit;
+ 		}
+ 	}
+@@ -1252,7 +1249,7 @@ static int xnvme_fioe_fetch_ruhs(struct thread_data *td, struct fio_file *f,
+ 	struct xnvme_opts opts = xnvme_opts_from_fioe(td);
+ 	struct xnvme_dev *dev;
+ 	struct xnvme_spec_ruhs *ruhs;
+-	struct xnvme_cmd_ctx ctx;
++	struct xnvme_cmd_ctx ctx = { 0 };
+ 	uint32_t ruhs_nbytes, nr_ruhs;
+ 	uint32_t nsid;
+ 	int err = 0, err_lock;
+@@ -1285,14 +1282,15 @@ static int xnvme_fioe_fetch_ruhs(struct thread_data *td, struct fio_file *f,
+ 	}
+ 	memset(ruhs, 0, ruhs_nbytes);
+ 
+-	ctx = xnvme_cmd_ctx_from_dev(dev);
++	xnvme_dev_get_cmd_ctx(dev, &ctx);
+ 	nsid = xnvme_dev_get_nsid(dev);
+ 
+ 	err = xnvme_nvm_mgmt_recv(&ctx, nsid, XNVME_SPEC_IO_MGMT_RECV_RUHS, 0, ruhs, ruhs_nbytes);
+ 
+ 	if (err || xnvme_cmd_ctx_cpl_status(&ctx)) {
+ 		err = err ? err : -EIO;
+-		log_err("ioeng->fdp_ruhs(): err(%d), sc(%d)", err, ctx.cpl.status.sc);
++		log_err("ioeng->fdp_ruhs(): err(%d), sc(%d)\n", err,
++			(int)xnvme_bits_get(ctx.cpl.status, XNVME_SPEC_CQE_STATUS_SC));
+ 		goto free_buffer;
+ 	}
+ 
 diff --git a/fio.1 b/fio.1
-index 1f9ec1f9..12d4ce8e 100644
+index 12d4ce8e..dc616b73 100644
 --- a/fio.1
 +++ b/fio.1
-@@ -2177,6 +2177,17 @@ not be \fBcudamalloc\fR. This ioengine defines engine specific options.
- (See \fIhttps://rocm.docs.amd.com\fR for information on ROCm hipFile
- and how to install the ROCm stack.)
+@@ -2204,8 +2204,9 @@ Execute 3rd party tools. Could be used to perform monitoring during jobs runtime
+ .B xnvme
+ I/O engine using the xNVMe C API, for NVMe devices. The xnvme engine provides
+ flexibility to access GNU/Linux Kernel NVMe driver via libaio, IOCTLs, io_uring,
+-the SPDK NVMe driver, or your own custom NVMe driver. The xnvme engine includes
+-engine specific options. (See \fIhttps://xnvme.io/\fR).
++the SPDK, libvfn or uPCIe user-space NVMe drivers, or your own custom NVMe
++driver. Requires xNVMe v0.8.0 or later. The xnvme engine includes engine
++specific options. (See \fIhttps://xnvme.io/\fR).
  .TP
-+.B libmufile
-+Synchronous I/O for Moore Threads GPUs using the libmufile C API.
-+\fBmusa_io=mufile\fR requests the mtfs direct-storage path;
-+\fBmusa_io=posix\fR uses POSIX I/O and musaMemcpy as a control.
-+This engine allocates its own buffers. Do not set \fBiomem\fR or \fBmem\fR.
-+With \fBmusa_io=mufile\fR, \fBbs\fR times \fBiodepth\fR of GPU memory is
-+registered with libmufile, and a registration larger than 16 MiB fails.
-+See the Building with libmufile section in README.rst for installation
-+prerequisites and tests, and \fIhttps://developer.mthreads.com/\fR for vendor
-+software and documentation. This ioengine defines engine specific options.
-+.TP
- .B dfs
- I/O engine supporting asynchronous read and write operations to the DAOS File
- System (DFS) via libdfs.
-@@ -3044,9 +3055,10 @@ Example URIs:
- .RE
- .RE
+ .B libblkio
+ Use the libblkio library (\fIhttps://gitlab.com/libblkio/libblkio\fR). The
+@@ -3189,100 +3190,65 @@ Defines the time between the SIGTERM and SIGKILL signals. Default is 1 second.
+ .BI (exec)std_redirect\fR=\fPbool
+ If set, stdout and stderr streams are redirected to files named from the job name. Default is true.
  .TP
--.BI (libcufile)gpu_dev_ids\fR=\fPstr
--Specify the GPU IDs to use with CUDA. This is a colon-separated list of int.
-+.BI (libcufile,libhipfile,libmufile)gpu_dev_ids\fR=\fPstr
-+Specify the GPU IDs to use. This is a colon-separated list of int.
- GPUs are assigned to workers roundrobin. Default is 0.
-+libcufile, libhipfile, and libmufile share this option.
+-.BI (xnvme)xnvme_async\fR=\fPstr
+-Select the xnvme async command interface. This can take these values.
++.BI (xnvme)xnvme_be\fR=\fPstr
++Select the xnvme backend configuration, which sets the async, sync, admin and
++memory interfaces together. When not set, xnvme picks a configuration matching
++the device. The configurations of Linux, named after their async interface, by
++the filename they take:
+ .RS
+ .RS
  .TP
- .BI (libcufile)gpu_peer_access\fR=\fPstr
- Configure CUDA peer access in \fBcufile\fR mode. Default is \fBnone\fR. Set
-@@ -3083,10 +3095,6 @@ the use of cudaMemcpy.
- .RE
- .RE
- .TP
--.BI (libhipfile)gpu_dev_ids\fR=\fPstr
--Specify the GPU IDs to use with ROCm. This is a colon-separated list of int.
--GPUs are assigned to workers roundrobin. Default is 0.
+-.B emu
+-This is default and use to emulate asynchronous I/O by using a single thread to
+-create a queue pair on top of a synchronous I/O interface using the NVMe driver
+-IOCTL.
 -.TP
- .BI (libhipfile)rocm_io\fR=\fPstr
- Specify the type of I/O to use with ROCm. This option
- takes the following values:
-@@ -3111,6 +3119,33 @@ the use of hipMemcpy.
+-.BI thrpool
+-Emulate an asynchronous I/O interface with a pool of userspace threads on top
+-of a synchronous I/O interface using the NVMe driver IOCTL. By default four
+-threads are used.
++.B io_uring\fR, \fBlibaio\fR, \fBthrpool\fR, \fBemu\fR, \fBposix
++An NVMe namespace through its block device, such as /dev/nvme0n1.
+ .TP
+-.BI io_uring
+-Linux native asynchronous I/O interface which supports both direct and buffered
+-I/O.
++.B io_uring_cmd
++An NVMe namespace through its character device, such as /dev/ng0n1, with
++io_uring passthru.
+ .TP
+-.BI libaio
+-Use Linux aio for Asynchronous I/O
++.B io_uring_bdev\fR, \fBlibaio_bdev\fR, \fBthrpool_bdev\fR, \fBemu_bdev
++Any other block device, such as /dev/sda, through the block layer.
+ .TP
+-.BI posix
+-Use the posix asynchronous I/O interface to perform one or more I/O operations
+-asynchronously.
++.B io_uring_file\fR, \fBlibaio_file\fR, \fBthrpool_file\fR, \fBemu_file
++A regular file, named by its path.
+ .TP
+-.BI vfio
+-Use the user-space VFIO-based backend, implemented using libvfn instead of
+-SPDK.
++.B upcie\fR, \fBspdk\fR, \fBlibvfn
++An NVMe controller through a user-space NVMe driver, named by its PCI address
++with the colons escaped, such as 0000\e:01\e:00.0, and the namespace by
++\fBxnvme_dev_nsid\fR. \fBspdk\fR also takes an NVMe over Fabrics target, such
++as 10.0.0.1\e:4420. \fBlibvfn\fR needs a libvfn newer than v5.1.0 when the
++kernel provides VFIO device files (CONFIG_VFIO_DEVICE_CDEV).
+ .TP
+-.BI nil
+-Do not transfer any data; just pretend to. This is mainly used for
+-introspective performance evaluation.
++.B ramdisk_thrpool\fR, \fBramdisk_emu
++A device in memory, named by its size, such as 1GB.
  .RE
  .RE
++.P
++Instead of a configuration, \fBxnvme_async\fR, \fBxnvme_sync\fR and
++\fBxnvme_admin\fR can narrow the choice, alone or with a platform name, such as
++\fBlinux\fR. See \fIhttps://xnvme.io/background/backends/\fR for the
++configurations of FreeBSD, macOS and Windows, and the interfaces of each.
  .TP
-+.BI (libmufile)musa_io\fR=\fPstr
-+Specify the type of I/O to use with MUSA. This option
-+takes the following values:
-+.RS
-+.RS
-+.TP
-+.B mufile (default)
-+Use libmufile and mtfs. This option performs I/O directly
-+between a supported filesystem and GPU buffers. The direct path avoids
-+host staging, but library compatibility mode may use it. If \fBverify\fR is set,
-+musaMemcpy is used to copy verification data between RAM and GPU(s).
-+Verification data is copied from RAM to GPU before a write
-+and from GPU to RAM after a read.
-+\fBdirect\fR must be 1.
-+Use page-aligned file offsets and a \fBbs\fR that is a multiple of the page
-+size. With compatibility mode disabled, unaligned I/O fails with a
-+libmufile error.
-+.TP
-+.BI posix
-+Use POSIX to perform I/O with a RAM buffer, and use
-+musaMemcpy to transfer data between RAM and the GPU(s).
-+Data is copied from GPU to RAM before a write and copied
-+from RAM to GPU after a read. \fBverify\fR does not affect
-+the use of musaMemcpy.
-+.RE
-+.RE
-+.TP
- .BI (dfs)pool
- Specify the label or UUID of the DAOS pool to connect to.
+-.BI (xnvme)xnvme_sync\fR=\fPstr
+-Select the xnvme synchronous command interface. This can take these values.
+-.RS
+-.RS
+-.TP
+-.B nvme
+-This is default and uses Linux NVMe Driver ioctl() for synchronous I/O.
+-.TP
+-.BI psync
+-This supports regular as well as vectored pread() and pwrite() commands.
++.BI (xnvme)xnvme_async\fR=\fPstr
++Select the xnvme async command interface. Rarely needed, see \fBxnvme_be\fR.
  .TP
-diff --git a/iolog.c b/iolog.c
-index 41a3102c..8026d5e8 100644
---- a/iolog.c
-+++ b/iolog.c
-@@ -418,26 +418,28 @@ void write_iolog_close(struct thread_data *td)
- 	td->iolog_buf = NULL;
- }
- 
-+#define IOLOG_DEFAULT_ITEMS_TO_FETCH	10
-+
- int64_t iolog_items_to_fetch(struct thread_data *td)
- {
- 	struct timespec now;
- 	uint64_t elapsed;
--	uint64_t for_1s;
--	int64_t items_to_fetch;
-+	int64_t items_rate, items_to_fetch, items_consumed;
- 
- 	if (!td->io_log_highmark)
--		return 10;
--
-+		return IOLOG_DEFAULT_ITEMS_TO_FETCH;
- 
- 	fio_gettime(&now, NULL);
- 	elapsed = ntime_since(&td->io_log_highmark_time, &now);
- 	if (elapsed) {
--		for_1s = (td->io_log_highmark - td->io_log_current) * 1000000000 / elapsed;
--		items_to_fetch = for_1s - td->io_log_current;
--		if (items_to_fetch < 0)
--			items_to_fetch = 0;
--	} else
-+		items_consumed = td->io_log_highmark - td->io_log_current;
-+		items_rate = items_consumed * 1000000000LL / elapsed;
-+		items_to_fetch = items_rate - td->io_log_current;
-+		if (items_to_fetch <= 0)
-+			items_to_fetch = IOLOG_DEFAULT_ITEMS_TO_FETCH;
-+	} else {
- 		items_to_fetch = 0;
-+	}
- 
- 	td->io_log_highmark = td->io_log_current + items_to_fetch;
- 	td->io_log_checkmark = (td->io_log_highmark + 1) / 2;
-@@ -582,30 +584,38 @@ static bool read_iolog(struct thread_data *td)
- 			continue;
- 		}
- 
--		if (rw == DDIR_READ)
-+		switch (rw) {
-+		case DDIR_READ:
- 			reads++;
--		else if (rw == DDIR_WRITE) {
-+			break;
-+		case DDIR_WRITE:
- 			/*
- 			 * Don't add a write for ro mode
- 			 */
- 			if (read_only)
- 				continue;
- 			writes++;
--		} else if (rw == DDIR_TRIM) {
-+			break;
-+		case DDIR_TRIM:
- 			/*
- 			 * Don't add a trim for ro mode
- 			 */
- 			if (read_only)
- 				continue;
- 			trims++;
--		} else if (rw == DDIR_WAIT) {
-+			break;
-+		case DDIR_WAIT:
- 			if (td->o.no_stall)
- 				continue;
- 			waits++;
--		} else if (rw == DDIR_INVAL) {
--		} else if (ddir_sync(rw)) {
--			syncs++;
--		} else {
-+			break;
-+		case DDIR_INVAL:
-+			break;
-+		default:
-+			if (ddir_sync(rw)) {
-+				syncs++;
-+				break;
-+			}
- 			log_err("bad ddir: %d\n", rw);
- 			continue;
- 		}
-diff --git a/optgroup.c b/optgroup.c
-index fdcce075..a6e7a949 100644
---- a/optgroup.c
-+++ b/optgroup.c
-@@ -189,6 +189,10 @@ static const struct opt_group fio_opt_cat_groups[] = {
- 		.name	= "libhipfile I/O engine", /* libhipfile */
- 		.mask	= FIO_OPT_G_LIBHIPFILE,
- 	},
-+	{
-+		.name	= "libmufile I/O engine", /* libmufile */
-+		.mask	= FIO_OPT_G_LIBMUFILE,
-+	},
- 	{
- 		.name	= NULL,
- 	},
-diff --git a/optgroup.h b/optgroup.h
-index 72aeee97..6e6a34f5 100644
---- a/optgroup.h
-+++ b/optgroup.h
-@@ -74,6 +74,7 @@ enum opt_category_group {
- 	__FIO_OPT_G_XNVME,
- 	__FIO_OPT_G_LIBBLKIO,
- 	__FIO_OPT_G_LIBHIPFILE,
-+	__FIO_OPT_G_LIBMUFILE,
- 
- 	FIO_OPT_G_RATE		= (1ULL << __FIO_OPT_G_RATE),
- 	FIO_OPT_G_ZONE		= (1ULL << __FIO_OPT_G_ZONE),
-@@ -122,6 +123,7 @@ enum opt_category_group {
- 	FIO_OPT_G_XNVME         = (1ULL << __FIO_OPT_G_XNVME),
- 	FIO_OPT_G_LIBBLKIO	= (1ULL << __FIO_OPT_G_LIBBLKIO),
- 	FIO_OPT_G_LIBHIPFILE	= (1ULL << __FIO_OPT_G_LIBHIPFILE),
-+	FIO_OPT_G_LIBMUFILE	= (1ULL << __FIO_OPT_G_LIBMUFILE),
- };
- 
- extern const struct opt_group *opt_group_from_mask(uint64_t *mask);
-diff --git a/t/libmufile-smoke.sh b/t/libmufile-smoke.sh
+-.BI block
+-This is the same as psync except that it also supports zone management
+-commands using Linux block layer IOCTLs.
+-.RE
+-.RE
++.BI (xnvme)xnvme_sync\fR=\fPstr
++Select the xnvme synchronous command interface. Rarely needed, see
++\fBxnvme_be\fR.
+ .TP
+ .BI (xnvme)xnvme_admin\fR=\fPstr
+-Select the xnvme admin command interface. This can take these values.
+-.RS
+-.RS
+-.TP
+-.B nvme
+-This is default and uses Linux NVMe Driver ioctl() for admin commands.
+-.TP
+-.BI block
+-Use Linux Block Layer ioctl() and sysfs for admin commands.
+-.RE
+-.RE
++Select the xnvme admin command interface. Rarely needed, see \fBxnvme_be\fR.
+ .TP
+ .BI (xnvme)xnvme_dev_nsid\fR=\fPint
+-xnvme namespace identifier for userspace NVMe driver SPDK or vfio.
++xnvme namespace identifier for userspace NVMe driver SPDK, libvfn or uPCIe.
+ .TP
+ .BI (xnvme)xnvme_dev_subnqn\fR=\fPstr
+ Sets the subsystem NQN for fabrics. This is for xNVMe to utilize a fabrics
+ target with multiple systems.
+ .TP
+ .BI (xnvme)xnvme_mem\fR=\fPstr
+-Select the xnvme memory backend. This can take these values.
+-.RS
+-.RS
+-.TP
+-.B posix
+-This is the default posix memory backend for linux NVMe driver.
+-.TP
+-.BI hugepage
+-Use hugepages, instead of existing posix memory backend. The memory backend
+-uses hugetlbfs. This require users to allocate hugepages, mount hugetlbfs and
+-set an environment variable for XNVME_HUGETLB_PATH.
+-.TP
+-.BI spdk
+-Uses SPDK's memory allocator.
+-.TP
+-.BI vfio
+-Uses libvfn's memory allocator. This also specifies the use of libvfn backend
+-instead of SPDK.
+-.RE
+-.RE
++Select the xnvme memory backend. \fBxnvme_be\fR sets it; \fBhugepage\fR uses
++reserved hugepages instead, where the configuration allows it. See
++\fIhttps://xnvme.io/background/backends/\fR for the other values.
+ .TP
+ .BI (xnvme)xnvme_iovec
+ If this option is set, xnvme will use vectored read/write commands.
+diff --git a/tools/check_style.py b/tools/check_style.py
 new file mode 100755
-index 00000000..cf65f871
+index 00000000..d861c765
 --- /dev/null
-+++ b/t/libmufile-smoke.sh
-@@ -0,0 +1,74 @@
-+#!/bin/sh
-+#
-+# Run the libmufile direct, POSIX, verify, and random workloads when hardware
-+# prerequisites are available. This is intentionally a manual hardware test.
-+#
++++ b/tools/check_style.py
+@@ -0,0 +1,140 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0-only
++"""Check whitespace with git diff --check and commit messages with gitlint."""
 +
-+set -eu
++import argparse
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
 +
-+root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
-+fio="${FIO_BIN:-$root/fio}"
++SOURCE_PATHS = (':(top,glob)**/*.c', ':(top,glob)**/*.h')
++UPSTREAM_REFS = ('origin/master', 'master')
 +
-+if ! "$fio" --enghelp=libmufile >/dev/null 2>&1; then
-+	echo "SKIP libmufile engine is not built"
-+	exit 0
-+fi
-+if [ -z "${FIO_DIR:-}" ] || [ -z "${GPU_DEV_IDS:-}" ]; then
-+	echo "SKIP set FIO_DIR and GPU_DEV_IDS to run on hardware"
-+	exit 0
-+fi
 +
-+FIO_DIR=$(mktemp -d "$FIO_DIR/fio-libmufile.XXXXXX")
-+FIO_DIR=$(CDPATH= cd -- "$FIO_DIR" && pwd)
-+export FIO_DIR
-+trap 'rm -rf "$FIO_DIR"' EXIT
-+trap 'exit 1' INT QUIT TERM
++def git(repo, *arguments):
++    return subprocess.check_output(['git', '-C', str(repo), *arguments],
++                                   stderr=subprocess.PIPE)
 +
-+# Generated here so examples/ can change on their own. numjobs is 16, so free
-+# space must cover 16 times this per-thread size. filename_format omits
-+# $jobname: read reuses write's files, and both paths share those names.
-+size="${LIBMUFILE_SMOKE_SIZE:-1G}"
 +
-+make_job() {
-+	cat >"$FIO_DIR/libmufile-$1.fio" <<EOF
-+[global]
-+ioengine=libmufile
-+directory=$FIO_DIR
-+gpu_dev_ids=$GPU_DEV_IDS
-+musa_io=$1
-+direct=1
-+bs=1m
-+size=$size
-+numjobs=16
-+thread
-+filename_format=job.\$jobnum.\$filenum
-+verify_state_save=0
++def default_base(repo):
++    for ref in UPSTREAM_REFS:
++        try:
++            return git(repo, 'merge-base', 'HEAD', ref).decode().strip(), ref
++        except subprocess.CalledProcessError:
++            continue
++    raise RuntimeError('cannot find {}; use --base <commit>'.format(
++        ' or '.join(UPSTREAM_REFS)))
 +
-+[write]
-+rw=write
 +
-+[read]
-+rw=read
++def check_commits(repo, base):
++    """Run gitlint on base..HEAD; return 'PASS', 'FAIL' or 'SKIP'."""
++    binary = shutil.which('gitlint')
++    if binary is None:
++        print('SKIP: gitlint is not installed')
++        return 'SKIP'
++    commit_range = base + '..HEAD'
++    shown_range = base[:12] + '..HEAD'
++    if not git(repo, 'rev-list', '--max-count=1', commit_range).strip():
++        print('SKIP: gitlint (no commits in {})'.format(shown_range))
++        return 'SKIP'
++    result = subprocess.run(
++        [binary, '--target', str(repo), '--config', str(repo / '.gitlint'),
++         '--ignore-stdin', '--commits', commit_range],
++        cwd=repo, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    if result.stdout:
++        print(result.stdout.decode('utf-8', errors='replace'), end='')
++    if result.stderr:
++        print(result.stderr.decode('utf-8', errors='replace'),
++              end='', file=sys.stderr)
++    if result.returncode < 0 or result.returncode >= 253:
++        raise RuntimeError('gitlint failed (exit {})'.format(
++            result.returncode))
++    status = 'FAIL' if result.returncode else 'PASS'
++    print('{}: gitlint ({})'.format(status, shown_range))
++    return status
 +
-+[verify]
-+rw=write
-+verify=md5
 +
-+[randverify]
-+rw=randwrite
-+size=16m
-+verify=md5
-+EOF
-+}
++def parse_args():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--repo', type=Path,
++                        default=Path(__file__).resolve().parents[1],
++                        help='repository directory '
++                            '(default: fio source tree)')
++    parser.add_argument('--base',
++                        help='base commit (default: merge-base of HEAD and '
++                             'origin/master, or master)')
++    parser.add_argument('--staged', action='store_true',
++                        help='check index content only for whitespace, '
++                             'ignoring unstaged edits')
++    parser.add_argument('--no-gitlint', dest='gitlint', action='store_false',
++                        help='skip commit message checks (otherwise run '
++                             'gitlint when installed)')
++    return parser.parse_args()
 +
-+run_section() {
-+	"$fio" --section="$1" "$FIO_DIR/libmufile-$2.fio"
-+}
 +
-+for path in mufile posix; do
-+	make_job "$path"
-+	run_section write "$path"
-+	run_section read "$path"
-+	run_section verify "$path"
-+done
-+run_section randverify mufile
-diff --git a/unittests/engines/libmufile_errno.c b/unittests/engines/libmufile_errno.c
-new file mode 100644
-index 00000000..46d4047b
---- /dev/null
-+++ b/unittests/engines/libmufile_errno.c
-@@ -0,0 +1,57 @@
-+#include <limits.h>
++def check(args):
++    repo = Path(os.fsdecode(git(args.repo, 'rev-parse', '--show-toplevel'))
++                .rstrip('\n'))
++    if args.base:
++        label = args.base
++        base = git(repo, 'rev-parse', '--verify', '--end-of-options',
++                   args.base + '^{commit}').decode().strip()
++    else:
++        base, ref = default_base(repo)
++        label = 'merge-base with ' + ref
++    diff = ['diff', '--no-ext-diff', '--no-textconv', '--no-renames',
++            '--no-color']
++    if args.staged:
++        diff.append('--cached')
++    raw_names = git(repo, *diff, '--name-only', '-z', '--diff-filter=ACMT',
++                    base, '--', *SOURCE_PATHS)
++    names = [os.fsdecode(name) for name in raw_names.split(b'\0') if name]
++    print('FIO Style Checker ({}, base {} = {})'.format(
++        'staged changes' if args.staged else 'tracked changes', label,
++        base[:12]))
++    result = subprocess.run(['git', '-C', str(repo), *diff, '--check',
++                             base, '--', *SOURCE_PATHS],
++                            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    if result.returncode not in (0, 2):
++        result.check_returncode()
++    if result.stdout:
++        print(result.stdout.decode('utf-8', errors='replace'), end='')
++    if result.stderr:
++        print(result.stderr.decode('utf-8', errors='replace'),
++              end='', file=sys.stderr)
++    diff_status = 'FAIL' if result.returncode else 'PASS'
++    print('{}: git diff --check'.format(diff_status))
 +
-+#include "../unittest.h"
++    if args.gitlint:
++        gitlint_status = check_commits(repo, base)
++    else:
++        print('SKIP: gitlint (disabled by --no-gitlint)')
++        gitlint_status = 'SKIP'
 +
-+#include "../../engines/libmufile_errno.h"
++    failed = 'FAIL' in (diff_status, gitlint_status)
++    print('{}: {} file(s), git diff --check: {}, gitlint: {}'.format(
++        'FAIL' if failed else 'PASS', len(names), diff_status,
++        gitlint_status))
++    if not names:
++        print('No changed C/header files found; use --base <commit> to '
++              'check a different range.')
++    print('Untracked files are excluded; git add new files to check them.')
++    return 1 if failed else 0
 +
-+static void test_positive_and_zero_unchanged(void)
-+{
-+	CU_ASSERT_EQUAL(libmufile_translate_return(4096), 4096);
-+	CU_ASSERT_EQUAL(libmufile_translate_return(0), 0);
-+}
 +
-+static void test_errno_sentinel_is_shifted(void)
-+{
-+	ssize_t shifted = libmufile_translate_return(-1);
++def main():
++    args = parse_args()
++    try:
++        return check(args)
++    except subprocess.CalledProcessError as error:
++        message = error.stderr.decode('utf-8', errors='replace').strip()
++        print('ERROR: {}'.format(message), file=sys.stderr)
++    except (OSError, RuntimeError) as error:
++        print('ERROR: {}'.format(error), file=sys.stderr)
++    return 2
 +
-+	CU_ASSERT_EQUAL(shifted, -(ssize_t)(1 + LIBMUFILE_ERR_ALIAS));
-+	CU_ASSERT_NOT_EQUAL(shifted, -1);
-+	CU_ASSERT_EQUAL(libmufile_translate_error_code(-shifted), 1);
-+}
 +
-+static void test_other_negative_unchanged(void)
-+{
-+	CU_ASSERT_EQUAL(libmufile_translate_return(-5), -5);
-+	CU_ASSERT_EQUAL(libmufile_translate_return(-1001), -1001);
-+}
-+
-+static void test_alias_restores_driver_not_initialized(void)
-+{
-+	CU_ASSERT_EQUAL(libmufile_translate_error_code(1 + LIBMUFILE_ERR_ALIAS), 1);
-+	CU_ASSERT_EQUAL(libmufile_translate_error_code(5), 5);
-+	CU_ASSERT_EQUAL(LIBMUFILE_ERR_ALIAS, 1000);
-+}
-+
-+static void test_error_code_bounds(void)
-+{
-+	CU_ASSERT_TRUE(libmufile_error_code_is_valid(0, 34));
-+	CU_ASSERT_TRUE(libmufile_error_code_is_valid(33, 34));
-+	CU_ASSERT_FALSE(libmufile_error_code_is_valid(-1, 34));
-+	CU_ASSERT_FALSE(libmufile_error_code_is_valid(34, 34));
-+	CU_ASSERT_FALSE(libmufile_error_code_is_valid(35, 34));
-+	CU_ASSERT_FALSE(libmufile_error_code_is_valid(INT_MAX, 34));
-+}
-+
-+static struct fio_unittest_entry tests[] = {
-+	{ "libmufile_errno/positive", test_positive_and_zero_unchanged },
-+	{ "libmufile_errno/sentinel", test_errno_sentinel_is_shifted },
-+	{ "libmufile_errno/other", test_other_negative_unchanged },
-+	{ "libmufile_errno/restore", test_alias_restores_driver_not_initialized },
-+	{ "libmufile_errno/bounds", test_error_code_bounds },
-+	{ NULL, NULL },
-+};
-+
-+CU_ErrorCode fio_unittest_libmufile_errno(void)
-+{
-+	return fio_unittest_add_suite("engines/libmufile_errno.h", NULL, NULL, tests);
-+}
-diff --git a/unittests/unittest.c b/unittests/unittest.c
-index c4316322..dbe5a3b3 100644
---- a/unittests/unittest.c
-+++ b/unittests/unittest.c
-@@ -55,6 +55,7 @@ int main(void)
- 	fio_unittest_register(fio_unittest_oslib_strndup);
- 	fio_unittest_register(fio_unittest_oslib_strcasestr);
- 	fio_unittest_register(fio_unittest_oslib_strsep);
-+	fio_unittest_register(fio_unittest_libmufile_errno);
- #if defined(__linux__) || defined(__ANDROID__)
- 	fio_unittest_register(fio_unittest_cgroup);
- #endif
-diff --git a/unittests/unittest.h b/unittests/unittest.h
-index 6f2ac776..26e9137e 100644
---- a/unittests/unittest.h
-+++ b/unittests/unittest.h
-@@ -22,6 +22,7 @@ CU_ErrorCode fio_unittest_oslib_strlcat(void);
- CU_ErrorCode fio_unittest_oslib_strndup(void);
- CU_ErrorCode fio_unittest_oslib_strcasestr(void);
- CU_ErrorCode fio_unittest_oslib_strsep(void);
-+CU_ErrorCode fio_unittest_libmufile_errno(void);
- #if defined(__linux__) || defined(__ANDROID__)
- CU_ErrorCode fio_unittest_cgroup(void);
- #endif
++if __name__ == '__main__':
++    sys.exit(main())
