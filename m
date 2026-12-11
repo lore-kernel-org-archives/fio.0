@@ -1,77 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.143.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796963934;
-	b=NsTKwD/0VGQZvzKQ8mb1PjqkSZ9aA0ThrZBzBzTF08UlNNvTqJwvbeMcx/Kl1DCLyJyL
-	 fNixR4RA5khHjyI9JBox/kH1S1re0jmdpf39hb1fuVovx+nZjhjOZ9Q+tRqsaXrNMBul6
-	 JtEPmaB3ZzDfdgSEjSp3WVaFdhsyphIvOwoi8B5YNQBMB1IoLTy8+fVYFe2ZgKCDpbD3H
-	 FD29QotVFYXjUv85pTvNbJuWUnGTC9oG6cGjm1Ap/LgD+hl/EOH3A+fTqWloxYDGRasG8
-	 cIubPBDztzXJ8t44YIEFehI70OQtB5csD6j+nQdI5EJBUGrZk3zUfUnxHcbZ10ubDsA==
+	t=1796963935;
+	b=bcTtguRP8eZD0KBhXFqYTB7p35cJG/tmfMZWEFyzVEJ3wFJ9gzYd6JnHFtk6g61SUEJF
+	 Ecse5v/IGQinR5bhD1G5Bgtx3yq496pafnJc9CcY2DYFOL8253781jUajArlmzvxYubwA
+	 Xkx5POuTUG5gb1ITolUFFnkgoV7WAGTaYUgRuU1IfDFmSK4P9uJ4cbQtiig15CyHz5uR3
+	 A/lGAODWSIcVzESXh27pFsgXqNtwLj9TvylXhkMdLj2mC+Gk5hi0JhS9pP5E8uNX3DSNx
+	 1TMlaxOQsqZnlb3N31+q2jE/QTzPkfyKF9JVCTZKHda0/9ZvvgUHH9qzrBcWRma11ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796963934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796963935;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:Received:
 	 X-CSE-ConnectionGUID:X-CSE-MsgGUID:WDCIronportException:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Mb/PpdE2FJUcaGzrJwTCWwaPi8uKmKGAl+MSsRG7NKw=;
-	b=Tslwvypi74J6ld5Ow8BJslO6lXzuu9gOCAohk0aG9KShNLgpLPwH7UCHEpYFsRoLNXBy
-	 FonyuIM89j9bObc3rE6WWhKNAqBWMQ3inZDa9y5fJvGeSBczpSBVwxYHxOG/6JK6+wbeP
-	 zpEYcS2csKKgO00kxeR6LYTI59TZY4QsuqgqEa+1Ep10s+FNj6z7D7Da7Y2rLsy3wMF8x
-	 CXIQEXNBuK7EJi0oIF9TcWeH8uZ+RU9LRAIdbA/9dTt5PSLBGaC9Cw7WCN7iIwocRMugo
-	 XjQBBDAeYX8AZk2TcRds/jxmNKB+TRND+A1/aWoz6ipKO1/+wcopcMJ6v0+S59lgDKg==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bjH/Iqd38VWwDxqg7mByTcExgKePajnbTAp/8sjGqTM=;
+	b=A+HbcxUvG8Z1SbmlGsB5XicQ49N+q+nGVCLyLpuqqJ5/IH39j6Tjp+8b6f5RQHFKJSv/
+	 N/qCv+0PFDww2PPh/zSb7St9Mif0euKw9vOoUBI6WhwWMsTt/uyt+HmytyvnsdGsgAY3C
+	 uk0RnT7vVgFciH7JzxsHxQlHa7Lk0TmbNRI/Mwz9TORlq9CrW/OVzt3v9gplTdHT5OkmF
+	 Hf7h2494SP3bgwAWYbqAuHPpvNbegNydBY3mLRb9CuYJCpBh3dDVghwLYiLNXPP5936Yi
+	 vwKW34nW4M35ixfJmxmGeqC52p0rWawqC+vZpq3dkRf1UplZdR6TLd3Nagaz0tIUA9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=LEexMxE1;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=oE9LUPxT;
 	arc=none smtp.remote-ip=68.232.143.124
 Received: from esa2.hgst.iphmx.com (esa2.hgst.iphmx.com [68.232.143.124])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD2C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED78D606A325
 	for <fio@vger.kernel.org>; Fri, 11 Dec 2026 04:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD2C606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED78D606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=LEexMxE1
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=oE9LUPxT
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1796963934; x=1828499934;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=b1gIcilGJzRPOaJ+Ahe3FXJSx3D76nW+4Nfo2cpbFek=;
-  b=LEexMxE12dhm0ZkwbzTrSdw33ZNxuogg2JV19U4P/ZUjJAbLhcOqpZ7r
-   okCOCpXeyGQgm+y5HUUDnwypptiiFte6KghLNrkHaOxWcveylGIlq97uE
-   CRw9T0yr4qCBZjEyeuWGx7ewGZrZpm6/a4/Fq/DCweAEpR5B0ZQ9IZsCu
-   hmINSdDM492SOpWsEliNbGNV+Dqrf+aamIFMFkoetVhHw0uj+Snr8VLaw
-   +8ykDpdWFCbOH0JofgYIsSeeQ1/nL5X9AhIeWkwxgJ4na8nNEpejgtls6
-   0YLhSPqiqvnGC9X6RPkIEa2JFMwCEjtczfBnUatpllDx0KzQmeHQB1T5z
-   w==;
-X-CSE-ConnectionGUID: S85MJyh4QmKtmI8cVEjK/Q==
-X-CSE-MsgGUID: lPJ7KqwOQxyrQNvJZAdqxg==
+  t=1796963935; x=1828499935;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=53Wqg2MZHta0Fs3Yu8dFrOjOxjmfKW4x5q43QObd2ho=;
+  b=oE9LUPxTxtjLADf7pEDrITm4BAZabfLyR8NEGWedCNmh1aJWmPsMMBmr
+   Qw6biaVhA/u97TK+DOqYGLtVFUv4lXcpr81uNmo6cNdEam2g+Z34+RyFE
+   sz0sldJTCX7++74iI83f2zxJHMj2nEQJDvvQWo1kL2FU7e7uGGiWYeBJs
+   ++V2vx+RroEA7Dws0I86KFmFJsMc23db2ovSRBcuQ1BwZe/Hlm+ho8NCT
+   X+nErqth/N5R+yyaaI1nEq/rq2Xt/0ZbANYnGkCQUh9nF5UDTrLrjt3Rj
+   uxdHlQrfJYWdu/a6M7uQ9zfRfpbrwllZVfqLVIn68oxLLkN8J/VqpFATK
+   Q==;
+X-CSE-ConnectionGUID: ROMBWrOKQeyXi5gH/Eqp0g==
+X-CSE-MsgGUID: UYeFMXVbS0iqXWiJnR1eQA==
 X-IronPort-AV: E=Sophos;i="6.29,91,1794844800"; 
-   d="scan'208";a="164038882"
+   d="scan'208";a="164038885"
 Received: from h199-255-45-15.hgst.com (HELO uls-op-esad3-o.wdc.com) ([199.255.45.15])
-  by ob1.hgst.iphmx.com with ESMTP; 11 Dec 2026 12:38:47 +0800
-X-CSE-ConnectionGUID: kvAJTyqsRvybrM7+JCKvHA==
-X-CSE-MsgGUID: vRpOcu5wScSXhWNUDCVXKA==
+  by ob1.hgst.iphmx.com with ESMTP; 11 Dec 2026 12:38:48 +0800
+X-CSE-ConnectionGUID: 40DoCDbWSe+Ea6jKXD+Cpg==
+X-CSE-MsgGUID: Gzx6v4yQQuulmaZJQlCSCg==
 Received: from uls-op-esai2-o.wdc.com ([10.248.3.38])
-  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 20:38:47 -0800
-X-CSE-ConnectionGUID: OC0ZiQkNTMWYSVMTIBDK7Q==
-X-CSE-MsgGUID: hEDkBbClTGWrVUiD5SF1rA==
+  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 10 Dec 2026 20:38:48 -0800
+X-CSE-ConnectionGUID: rON+ORgrSrKmzt7tiu+A8Q==
+X-CSE-MsgGUID: 0MIn+z+zTRCiAdfZ+h34dw==
 WDCIronportException: Internal
 Received: from unknown (HELO shindev.ssa.fujisawa.hgst.com) ([10.149.67.30])
-  by uls-op-esai2-o.wdc.com with ESMTP; 10 Dec 2026 20:38:46 -0800
+  by uls-op-esai2-o.wdc.com with ESMTP; 10 Dec 2026 20:38:48 -0800
 From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 To: fio@vger.kernel.org,
 	Jens Axboe <axboe@kernel.dk>,
 	Vincent Fu <vincentfu@gmail.com>
 Cc: Damien Le Moal <dlemoal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH 0/9] blktrace: support version 2 traces
-Date: Fri, 11 Dec 2026 13:38:36 +0900
-Message-ID: <20261211043845.982773-1-shinichiro.kawasaki@wdc.com>
+Subject: [PATCH 1/9] blktrace_api.h: add struct blk_io_trace2
+Date: Fri, 11 Dec 2026 13:38:37 +0900
+Message-ID: <20261211043845.982773-2-shinichiro.kawasaki@wdc.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261211043845.982773-1-shinichiro.kawasaki@wdc.com>
+References: <20261211043845.982773-1-shinichiro.kawasaki@wdc.com>
 X-Mailing-List: fio@vger.kernel.org
 List-Id: <fio.vger.kernel.org>
 List-Post: <mailto:fio@vger.kernel.org>
@@ -83,40 +85,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Linux kernel and blktrace tools introduced version 2 trace format to
-expand the trace capability about year ago. The latest blkparse outputs
-the trace files in version 2 format. However, fio I/O replay feature
-still accepts the old version 1 only.
+Linux added version 2 of the blktrace format, struct blk_io_trace2 with
+BLK_IO_TRACE2_VERSION 0x08. It allows to have more trace capability such
+as the action field extended to 64 bits. blkparse writes this version by
+default with the -d option.
 
-This series adds the version 2 format support. The changes in the fio
-code is divided into 6 patches for ease of review, taking step by step
-approach. Following 2 patches extend the blktrace_merge test set to cover
-the version 2 format. The last patch modifies the documentation to note
-the version 2 format support.
+Add the definitions from the Linux uapi header, in preparation for
+supporting version 2 traces. No functional change.
 
-This series requires another series as the base [*].
+Signed-off-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+---
+ blktrace_api.h | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-[*] https://lore.kernel.org/fio/20261127064027.1909326-1-shinichiro.kawasaki@wdc.com/
-
-Shin'ichiro Kawasaki (9):
-  blktrace_api.h: add struct blk_io_trace2
-  blktrace: read trace headers with a common helper
-  blktrace: use struct blk_io_trace2 internally
-  blktrace: check the magic and version of merged traces
-  blktrace: support version 2 traces
-  blktrace: write the merged trace in version 2 for version 2 inputs
-  t/blktrace_merge: test version 2 traces
-  t/blktrace_merge: test replay of a merged version 2 trace
-  doc: describe blktrace version 2 support
-
- HOWTO.rst           |   7 +-
- blktrace.c          | 226 ++++++++++++++++++++++++++++++++------------
- blktrace.h          |   2 +-
- blktrace_api.h      |  16 ++++
- fio.1               |   7 +-
- t/blktrace_merge.py | 169 ++++++++++++++++++++++++++++-----
- 6 files changed, 339 insertions(+), 88 deletions(-)
-
+diff --git a/blktrace_api.h b/blktrace_api.h
+index 32ce1d80..f2ff1a83 100644
+--- a/blktrace_api.h
++++ b/blktrace_api.h
+@@ -87,6 +87,7 @@ enum blktrace_notify {
+ 
+ #define BLK_IO_TRACE_MAGIC	0x65617400
+ #define BLK_IO_TRACE_VERSION	0x07
++#define BLK_IO_TRACE2_VERSION	0x08
+ 
+ /*
+  * The trace itself
+@@ -105,6 +106,21 @@ struct blk_io_trace {
+ 	__u16 pdu_len;		/* length of data after this trace */
+ };
+ 
++struct blk_io_trace2 {
++	__u32 magic;		/* MAGIC << 8 | BLK_IO_TRACE2_VERSION */
++	__u32 sequence;		/* event number */
++	__u64 time;		/* in nanoseconds */
++	__u64 sector;		/* disk offset */
++	__u32 bytes;		/* transfer length */
++	__u32 pid;		/* who did it */
++	__u64 action;		/* what happened */
++	__u32 device;		/* device number */
++	__u32 cpu;		/* on what cpu did it happen */
++	__u16 error;		/* completion error */
++	__u16 pdu_len;		/* length of data after this trace */
++	__u8 pad[12];
++};
++
+ /*
+  * The remap event
+  */
 -- 
 2.56.0
 
