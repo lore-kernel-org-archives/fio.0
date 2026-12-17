@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.71.153.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485334;
-	b=RlBZXfITIsixjKarVqCm6+i6y9h55sbOu7F/Xw98SunbJs1M5IFOw7x9wyH7Lw5gnxro
-	 EBWsrowwZcWCHH5ZefET1D1yixXKKySyIEgYDYXfUDpxXWTcrgPJHq2xaMjdw1WEzwWQu
-	 nLO84B0TAy6fxmRD64CvuOdGkBoPXe10a1El7wH2NHgYVpbtC6m/rpKPOWUAPyyYD4v7v
-	 FFAkxQR9+3XNOjvJnj2S26HOf/do35Ci5/ezSy7vFo8SNKJon8unBsgNLoEROQI5X+7Bp
-	 M7HeYGIfsJ7GanbDPmsRl+bHpannvy3GHUNvijlevA05iAbj3j3902nZYHefICzws0Q==
+	t=1797485335;
+	b=TZebrhzvk+EvUwhfiyXQkHLCNx1xFeAjb37l4dlnmsKryMGh9xfZ876K35rcyRYol/4u
+	 kR8vkSc6gs7pV9TlEWD2uiy3Ebvii/BRDxVID+NhB8Mci4tlw7tyfU7Yd0FEt1AYgsYMD
+	 eA3DVpgaEzucG+hHpiVtcYzMEK5tLjjo7DFsb7b6wTCkD+YCzdbyqKooC3q7F0pBB5d7O
+	 CeMtnrP8oc4/T/qSrdEnyLM+Jwa7qH5WUVmmp0L67Ukz5fI40PgDGM01Z45OwTECAVcWa
+	 kyRtJvA3nHBcGuwYYQj3hsDwny0PkiLWTMiSubjayLVfcJXbR31w9cBSu/KT9aJ+y1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485335;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:Received:
 	 X-CSE-ConnectionGUID:X-CSE-MsgGUID:WDCIronportException:Received:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iPY8KYkgbjl3NXeiEgZfnxhCn0Uai6MP4HuGWul1jEc=;
-	b=QTmpjr//Nyh5TPoP+liPj9zpcpYskjl7DO2tWMgCroB/z8D+88Rqfl2oJ/y6V1YLmvfE
-	 hTOxXkeCtgJ+gbU4kr71oFl/tDPuKPdtF0y2vP4i950Xk9vMe2NShCSQL9h+g556uw0Qk
-	 dv+mvOtl2xx0B1vPjufTuG3CI8EBlUPrk7VrH1/b4fktpB6vxf5gr4de6ZVJupDFQfA5a
-	 eO9YBCVD4NvQYAgvrYug7WuyHflBix4XuRz6+bctxSDq6A0eMsIuHIkPKJ37RSIfmR1SO
-	 3G97EzuMqeloxMODrspfI/cInuyX9p/2oijcYW75ZhTUJfo8gElownc1TZwUZOYsXRA==
+	bh=SIREj7YRQeqym6Qs3GcZSX/W/rsmJfsQ1se/23wzIh0=;
+	b=WVJdOTk9l3aeEGNAXOyd4KGFFK6w9Jd1jzT6nw+BLJwOdhISrJX7DQufD6EVa9ZGlWNh
+	 vYRr1BFVfc0MYNe/tU7ekSqP8YeDRaprg14YaEFjrDTLNEQjmPLWz3ckBDXBQ9uPLGD/Y
+	 ZVGKeBEEGbNVx2LY4XFEuv0/2+N3WAcuY56xBN1JA+3P6boj9r1Cy39FI5u/ZLdrzSzmC
+	 W3FGezNLTOwqEFO452eOBBwKxdpvy7DChE19O090tT/NF5T0sgI8aVCWKsiKroVERRzAf
+	 dq4fD0kX4+pCFtvVL7QFPjiL8bmM5cz39jJ6vGhkXxYajVJvSx0H9niRgn/BWClMdWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=VMs+GolO;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=lvJPxPYc;
 	arc=none smtp.remote-ip=216.71.153.144
 Received: from esa5.hgst.iphmx.com (esa5.hgst.iphmx.com [216.71.153.144])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C585C606A321
-	for <fio@vger.kernel.org>; Thu, 17 Dec 2026 05:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C585C606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D49D606A321
+	for <fio@vger.kernel.org>; Thu, 17 Dec 2026 05:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D49D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=VMs+GolO
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=lvJPxPYc
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797485333; x=1829021333;
+  t=1797485335; x=1829021335;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=2oK/xOD6SGMbvmrzD9zxoUzG9V3O6k3fQMyKvtHSBIs=;
-  b=VMs+GolOjQ1Xsx2XuNZktElNIVooPcblsZRcpnXTR330rNl+Kp4ZULp4
-   0aBhiylTmDHr3BzVDYpUI4XdcitDpnXwF6yNVxRqZLzr8AA0VG+rfDIxx
-   eda1Z8IA/iOFjL0ztu6XIDt4Ahr8wItcQtduLn9mNRYHF7SmCriGd2nur
-   YpNBfu9hkgCP533mmZ57nJMYPl9OSZZem1xorYrFXyL7imW2gGMQ4jsSf
-   H+lko+KPy6Z+PS7DxYV0YG8i7QgCwzQMB23aA4hpz9tnvyy53+t7OioGo
-   FTkfkICoS1/P4Gq1cAm/IQ4FQUOh4zlCw0Ne54vSLPRUCEK1WUyR3qgyf
+  bh=XedXZ71xbTtTeDUZIr1KcnsYV11QLYfkgJIk+g29gdY=;
+  b=lvJPxPYcZSfcvBAW+zyw2BkrtW+zxBTrxTRR5V/bktr8Z1FwCIRXPi1y
+   1Oq/BXYrPs4zIQ+gsVKQmC2lo3di0phPBA9A96SziflG/eytFMVOBNm4e
+   7Kz29wTXdGTNuVtWo/4kLxEVKb1GF23rVIuQoK1ZZZrOL0poLeixKOSaW
+   Pk7QatrecOuECzzHyrcfhDFBcMEUuAzdvGQaCV952anxR2/2VsmNO39/p
+   wOFwjZZFBXbJ8HNTkD7Pcur6iXQRCzT3mFjEpD6WTWPrX24ogKmWFGXzU
+   pzgPHEJQfoHTkExsn1QWhDrcSX84Y7pOGRFfCUulT9HqZTs8ESXdg3ttS
    g==;
-X-CSE-ConnectionGUID: nA0tmutaQ6aDahNd4Hj+SQ==
-X-CSE-MsgGUID: 08ibw7LISCCMsQDxYmKoDw==
+X-CSE-ConnectionGUID: 8XUCRkojTS+gf9d2LXyJJQ==
+X-CSE-MsgGUID: ily4pWGCTiSEInzYO6GhzQ==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794844800"; 
-   d="scan'208";a="162572446"
+   d="scan'208";a="162572447"
 Received: from h199-255-45-15.hgst.com (HELO uls-op-esad3-o.wdc.com) ([199.255.45.15])
-  by ob1.hgst.iphmx.com with ESMTP; 17 Dec 2026 13:28:53 +0800
-X-CSE-ConnectionGUID: M0ia6OTBS4iJEaszh0cYJA==
-X-CSE-MsgGUID: c+sERGGXS/upGehnfpUiVg==
+  by ob1.hgst.iphmx.com with ESMTP; 17 Dec 2026 13:28:54 +0800
+X-CSE-ConnectionGUID: WM1nfXtIRMan3OEYPjW9pg==
+X-CSE-MsgGUID: k2eTYEEtQi2/+/jf3KehgQ==
 Received: from uls-op-esai1-o.wdc.com ([10.248.3.45])
-  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 21:28:53 -0800
-X-CSE-ConnectionGUID: CQ+gf4c4TyGFT0sESQv/2A==
-X-CSE-MsgGUID: GQzsscR7T2WFpn+3tyWxoA==
+  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 21:28:54 -0800
+X-CSE-ConnectionGUID: RMNgeWxmRZCiDiFH1ew5hg==
+X-CSE-MsgGUID: hUVFdKDDT2anjOOdfeAt/Q==
 WDCIronportException: Internal
 Received: from unknown (HELO shindev.ssa.fujisawa.hgst.com) ([10.149.67.30])
-  by uls-op-esai1-o.wdc.com with ESMTP; 16 Dec 2026 21:28:53 -0800
+  by uls-op-esai1-o.wdc.com with ESMTP; 16 Dec 2026 21:28:54 -0800
 From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 To: fio@vger.kernel.org,
 	Jens Axboe <axboe@kernel.dk>,
 	Vincent Fu <vincentfu@gmail.com>
 Cc: Damien Le Moal <dlemoal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH v2 1/8] blktrace: initialize merge cursors
-Date: Thu, 17 Dec 2026 14:28:43 +0900
-Message-ID: <20261217052850.2188586-2-shinichiro.kawasaki@wdc.com>
+Subject: [PATCH v2 2/8] blktrace: fix merge_blktrace_iologs() return value check
+Date: Thu, 17 Dec 2026 14:28:44 +0900
+Message-ID: <20261217052850.2188586-3-shinichiro.kawasaki@wdc.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261217052850.2188586-1-shinichiro.kawasaki@wdc.com>
 References: <20261217052850.2188586-1-shinichiro.kawasaki@wdc.com>
@@ -85,37 +85,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-merge_blktrace_iologs() allocates the blktrace_cursor array with
-malloc() and only initializes the fields 'scalar' and 'nr_iter'. This
-leaves other fields uninitialized. However, read_trace() uses the
-uninitialized fields 'iter' and 'length' to calculate timestamps. This
-adds garbage offsets to the timestamps of each input blktrace file, and
-results in a merged trace with meaningless timestamps. To avoid such
-invalid timestamps, allocate the array with calloc() so that zero is set
-to all cursor fields.
+merge_blktrace_iologs() returns 0 on success, but add_job() treats a
+zero return value as failure. As a result, a successful blktrace merge
+makes fio fail: with --merge-blktrace-only the merged file is written
+but fio exits with status 1, and without it, the merged trace is never
+replayed. Fix the wrong check. Also, return -1 from the stub
+merge_blktrace_iologs() for platforms without blktrace support, which
+should always return non-zero value to report failure.
 
-Fixes: 55bfd8c81c25 ("blktrace: add option to iterate over a trace multiple times")
+While at it, fix the error paths that did not return non-zero value:
+
+ - return -1 when fread() fails since fread() may return zero
+ - return -ENOMEM when the cursor or the merge buffer allocation fails
+ - return -errno when fopen() fails for the merged output file
+ - return -EINVAL when the given file is not a blktrace
+
+Fixes: b9921d1a56d9 ("blktrace: add support to interleave blktrace files")
 Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 Signed-off-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 ---
- blktrace.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ blktrace.c | 16 ++++++++++++++--
+ blktrace.h |  2 +-
+ init.c     |  2 +-
+ 3 files changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/blktrace.c b/blktrace.c
-index 1f2a9bc0..59f25741 100644
+index 59f25741..1edebc8f 100644
 --- a/blktrace.c
 +++ b/blktrace.c
-@@ -745,8 +745,8 @@ static int write_trace(FILE *fp, struct blk_io_trace *t)
- int merge_blktrace_iologs(struct thread_data *td)
- {
- 	int nr_logs = get_max_str_idx(td->o.read_iolog_file);
--	struct blktrace_cursor *bcs = malloc(sizeof(struct blktrace_cursor) *
--					     nr_logs);
-+	struct blktrace_cursor *bcs = calloc(nr_logs,
-+					     sizeof(struct blktrace_cursor));
- 	struct blktrace_cursor *bc;
- 	FILE *merge_fp;
+@@ -706,7 +706,7 @@ read_skip:
+ 	ret = fread(t, 1, sizeof(*t), bc->f);
+ 	if (ferror(bc->f)) {
+ 		td_verror(td, errno, "read blktrace file");
+-		return ret;
++		return -1;
+ 	} else if (feof(bc->f)) {
+ 		if (!bc->length)
+ 			bc->length = bc->t.time;
+@@ -752,6 +752,9 @@ int merge_blktrace_iologs(struct thread_data *td)
  	char *str, *ptr, *name, *merge_buf = NULL;
+ 	int i, ret;
+ 
++	if (!bcs)
++		return -ENOMEM;
++
+ 	ret = init_merge_param_list(td->o.merge_blktrace_scalars, bcs, nr_logs,
+ 				    100, offsetof(struct blktrace_cursor,
+ 						  scalar));
+@@ -772,9 +775,17 @@ int merge_blktrace_iologs(struct thread_data *td)
+ 
+ 	/* setup output file */
+ 	merge_fp = fopen(td->o.merge_blktrace_file, "w");
++	if (!merge_fp) {
++		ret = -errno;
++		log_err("fio: could not open merge file: %s\n",
++			td->o.merge_blktrace_file);
++		goto err_param;
++	}
+ 	merge_buf = malloc(128 * 1024);
+-	if (!merge_buf)
++	if (!merge_buf) {
++		ret = -ENOMEM;
+ 		goto err_out_file;
++	}
+ 	ret = setvbuf(merge_fp, merge_buf, _IOFBF, 128 * 1024);
+ 	if (ret)
+ 		goto err_out_file;
+@@ -794,6 +805,7 @@ int merge_blktrace_iologs(struct thread_data *td)
+ 
+ 		if (!is_blktrace(name, &bcs[i].swap)) {
+ 			log_err("fio: file is not a blktrace: %s\n", name);
++			ret = -EINVAL;
+ 			free(str);
+ 			goto err_file;
+ 		}
+diff --git a/blktrace.h b/blktrace.h
+index c53b717b..aa797495 100644
+--- a/blktrace.h
++++ b/blktrace.h
+@@ -46,7 +46,7 @@ static inline bool read_blktrace(struct thread_data* td)
+ 
+ static inline int merge_blktrace_iologs(struct thread_data *td)
+ {
+-	return false;
++	return -1;
+ }
+ 
+ #endif
+diff --git a/init.c b/init.c
+index 7f332417..3724fed4 100644
+--- a/init.c
++++ b/init.c
+@@ -1954,7 +1954,7 @@ static int add_job(struct thread_data *td, const char *jobname, int job_add_num,
+ 	if (td_steadystate_init(td))
+ 		goto err;
+ 
+-	if (o->merge_blktrace_file && !merge_blktrace_iologs(td))
++	if (o->merge_blktrace_file && merge_blktrace_iologs(td))
+ 		goto err;
+ 
+ 	if (merge_blktrace_only) {
 -- 
 2.56.0
 
