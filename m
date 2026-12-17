@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.71.153.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485339;
-	b=1EQC3sevsUvjv70iMtAD0aAc5A7KXPgHV5dvkehsFeWHMrQEqG8V6phihaxRkvPR5WBo
-	 +kbF2ZdKbIBNtpHiud3EJjZHg74futvaZNMNAjtrDm2xb2YCb1fzARianBgEGQklf0CW3
-	 ++Lmvm6ZmwoYUc/eyv2sQrSduPymnUIRs08fDdm1yT3BxDSEr3TAvmNSknC7yqylDsZcL
-	 DIXRTB71IltCbJd7yG/taK43La+zOTWQlJPhIoH24AZs7lj7fLLU3LC/0cujdBY7OdVpV
-	 37Bx9IcgrhHyDjiqkBgoHl6p0NiDGAwUNKTMTsAhm6C1X1zBaXAWpGlhdb5c5cRvuaw==
+	t=1797485340;
+	b=1N3YK6gLmzfUm3Zr8iXM6DhRCU9PPKm29lETl0C7jvX6EflXXaUVFUzwIt14DNv6Jj2d
+	 IBA5jOE7m7XnrS72/TBDIRUHYIr4pkjZ6UCBcz3LYlwTdY1LHLxOijg+igabF4wNU2Fir
+	 FQA82GPKhrWbNZs25vZlOQCMkct/fUXayu2alyoONK9w3/msuK0rFOjxcO04XY3nCzNFu
+	 8qDoYDI5VoYagn4LrzOXq6ksew7ML3rn9FF3474P24LfZOGTim8ofaHRnY3XS9WPGBTw2
+	 IBifKBZfGttnNQUDC3jfCTZnCWlU5q+XM8A/31U/joCyK0KuOtXDVRudNrbP7068A/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485340;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:Received:
 	 X-CSE-ConnectionGUID:X-CSE-MsgGUID:WDCIronportException:Received:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2/xPfcyUpG7gL5wmHfzegowyKtQqs29p2jW2gCIuhB8=;
-	b=tXbwTgjcGdIX1pa6tOIRqF98vwKBeJqTSwt9vZL3pUGT54LFkZAN7B3Jkdt3ACve+s6J
-	 4TBV7RNLyRflkSf036Q8qKi/vdjNkGijYDphSvKGVQbdVfUTn78cjyU4O9o+NPE5ltleP
-	 bCVnQ3d6mbEe/Zq/PVrchRO2cyD/ImYvfZCsRd3ttwREQ7JHoQEVDd+/p4Py+4qLj8Amg
-	 imoOlHTCb+JlQz0l+oxyWtpomrlTfuXeeHsfxWaBTba3WVArlJ+yY+kKC0pEWsLi56+BB
-	 zJ7y/rxeag/UAlPzWJ6MgWmq01TTJUXbblqXbUnRoZy6pHweXm/r4CmkHp92wmtgMvA==
+	bh=NWRJqH2KhofBgEZFiTYZ1ONEDkFtXPlqNwrX0h3okzQ=;
+	b=Tutliwoe22DBD0QD29B/Z0ryVsTI2J1Ep4prhE0UvVMUvHV2xRjEvL0Xk2kbmMkVY0qF
+	 Bk/H5LhYS1gNWMjAY/rp1NEAJ9IyeAnferXgA5RcjvILHSf7c+KAf5/sgx+NA5a/F1CHT
+	 rfhtOO+alYDgzLULQdJjGGnsNx40dEjX39ezWJ+lqheqJG4nv/tIpNQSgRzgETT86LwMw
+	 4qZ78ImCQpMlLSBM3/+Blb9/qFgc/JICsjSmGEh0VY3eDHr+dyXEzV03vVQikE/yFaoIj
+	 7eeJvA46v2tNrU3F9LUsX7Z+EPdbCCfUhAbQ7EoigvYGKNPaevzsD3/Xn4hKTMiluDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=wdc.com;
 	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=SwvGOb8S;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=YnfhBKch;
 	arc=none smtp.remote-ip=216.71.153.144
 Received: from esa5.hgst.iphmx.com (esa5.hgst.iphmx.com [216.71.153.144])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEAF606A6AA
-	for <fio@vger.kernel.org>; Thu, 17 Dec 2026 05:28:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDEAF606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37042606A681
+	for <fio@vger.kernel.org>; Thu, 17 Dec 2026 05:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37042606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=SwvGOb8S
+	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=YnfhBKch
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
   d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797485338; x=1829021338;
+  t=1797485340; x=1829021340;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=c85RmdrYjocZG6U0Qkjg7oM+dEhr71qnq7EUtGc4m1k=;
-  b=SwvGOb8SWH8jPq6RnmJhhoKUyRJYnFREd+ky05FVvIkGJHEWT+C1hLUh
-   T8lSetE4nhY6kLk+VyJ8EJcrTskPOPUw/c/3V2Yb86LTKU6XW4HgkK3dT
-   Md02sG7ixIsrcFQKtoSVu/QbWp+LrA7kkSc8tJdtuxUWROa1+eke2C+0S
-   K0FiRe/0I3AQkmN3JAyfalyzaM/BRTR9Vvkk3qX3xlyRQUrGuV0pUZKgU
-   UCXd8nYAIyoq1jfXamqmha0GwYuhcMuTkkTNSw2pbvhPGeUJXUqja9VoS
-   xGHyi0g9ibpKNYj7HnUNRNMXhAbiJqLllgV4vxkhoQxLWAGbuDfA5Y4QB
-   w==;
-X-CSE-ConnectionGUID: gvXM2nEkToWTq19kpfhrHw==
-X-CSE-MsgGUID: 8YgpVJHPQ5icwjtZlaIRig==
+  bh=wGV1M4QVCWeJ5fyxQDAyozI1Wo4A3aTzIzPP1TFuYgk=;
+  b=YnfhBKch1FvQkOC/TMWKdO+C9yb6G5zm+UVTYfxYm2yPB5FWIh394gBb
+   XZ66JEah6NRugVHbxccdHiGi49sCzgwc+GFBI8Mbv1CRlfY7MVlX0Kz4N
+   IopbEEfkeuxDFsQ3IwpCF3pvpOG6aayuGQG9LtMfgqi3SYtVRjuX33F9Z
+   Q28YJWQ1rEVfonvgcci42zhjAKe6uyIrsCkmX+JCt15Gdkn4ksyiRK3ci
+   Ch22p/kgwS2Cca5D/6IvSQQj/WZ+Oxfu4hIxEP0JBAT6ZQ0UtkyxzQpkt
+   25QmU7bFqHgP7y+hjvUsIHbqkllFRiCKHHGPL5H3rB/Iy47MSM5WSzexP
+   Q==;
+X-CSE-ConnectionGUID: VZtewvubSTS5Lbg59pSTKw==
+X-CSE-MsgGUID: rX1wy/x7Sz2OBqCLpWiR9w==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794844800"; 
-   d="scan'208";a="162572461"
+   d="scan'208";a="162572463"
 Received: from h199-255-45-15.hgst.com (HELO uls-op-esad3-o.wdc.com) ([199.255.45.15])
-  by ob1.hgst.iphmx.com with ESMTP; 17 Dec 2026 13:28:58 +0800
-X-CSE-ConnectionGUID: 1V7QTiolRxeaSkCsMnOzUw==
-X-CSE-MsgGUID: iNQzqmcVQ9GL+JfdFrRyaQ==
+  by ob1.hgst.iphmx.com with ESMTP; 17 Dec 2026 13:28:59 +0800
+X-CSE-ConnectionGUID: x63kHTjRRY6ptYmgnAjjWg==
+X-CSE-MsgGUID: FOhLD95GTv2KwtTjgNZxMw==
 Received: from uls-op-esai1-o.wdc.com ([10.248.3.45])
-  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 21:28:58 -0800
-X-CSE-ConnectionGUID: Z9ERbWLlSaKuX9xejFMCfA==
-X-CSE-MsgGUID: QdXa5KXzTkajfA52l/Hvvw==
+  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 21:29:00 -0800
+X-CSE-ConnectionGUID: VXttCXDdR56DoUaT9vxijg==
+X-CSE-MsgGUID: sZu64VM4QPmaCoLBWr5NcQ==
 WDCIronportException: Internal
 Received: from unknown (HELO shindev.ssa.fujisawa.hgst.com) ([10.149.67.30])
-  by uls-op-esai1-o.wdc.com with ESMTP; 16 Dec 2026 21:28:58 -0800
+  by uls-op-esai1-o.wdc.com with ESMTP; 16 Dec 2026 21:28:59 -0800
 From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 To: fio@vger.kernel.org,
 	Jens Axboe <axboe@kernel.dk>,
 	Vincent Fu <vincentfu@gmail.com>
 Cc: Damien Le Moal <dlemoal@kernel.org>,
 	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH v2 5/8] blktrace: fail merge_blktrace_file without read_iolog
-Date: Thu, 17 Dec 2026 14:28:47 +0900
-Message-ID: <20261217052850.2188586-6-shinichiro.kawasaki@wdc.com>
+Subject: [PATCH v2 6/8] blktrace: fail on a partial trace at the end of an input file
+Date: Thu, 17 Dec 2026 14:28:48 +0900
+Message-ID: <20261217052850.2188586-7-shinichiro.kawasaki@wdc.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261217052850.2188586-1-shinichiro.kawasaki@wdc.com>
 References: <20261217052850.2188586-1-shinichiro.kawasaki@wdc.com>
@@ -85,51 +85,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the merge_blktrace_file option is set, fio reads the list of input
-blktrace files set with the read_iolog option. However, fio does not
-check if the read_iolog option is also set. If the read_iolog is not
-set, fio just crashes:
+When a blktrace file passed to merge_blktrace_file ends with a partial
+trace, fread() in read_trace() reads only a part of the trace, and
+returns the number of bytes read. read_trace() checks the number of
+bytes to see if the read was partial or not. However, this check was
+placed after the end of file check, so it was never reached. Instead,
+the end of file check returns the number of bytes read, and the merge
+writes the partial trace to the merged trace. When fio replays the
+merged trace, the partial, broken trace causes an unexpected I/O.
 
-  $ fio --name=r --merge_blktrace_file=out.bin
-  Segmentation fault
+To avoid the broken trace, move the check of the number of bytes read
+before the end of file check. This makes fio fail with an error message
+for a partial trace. Also add an assert check to ensure that the number
+of bytes read is the expected size and neither partial nor zero.
 
-To avoid the segmentation fault, fail with an error message if
-read_iolog is not set.
-
-Fixes: b9921d1a56d9 ("blktrace: add support to interleave blktrace files")
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Fixes: 5ab088aa50ae ("blktrace.c: Use file stream interface instead of fifo")
 Signed-off-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
 ---
- blktrace.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ blktrace.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/blktrace.c b/blktrace.c
-index c6e41c5e..00008d16 100644
+index 00008d16..29acc926 100644
 --- a/blktrace.c
 +++ b/blktrace.c
-@@ -746,14 +746,20 @@ static int write_trace(FILE *fp, struct blk_io_trace *t)
+@@ -701,6 +701,9 @@ read_skip:
+ 	if (ferror(bc->f)) {
+ 		td_verror(td, errno, "read blktrace file");
+ 		return -1;
++	} else if (ret && ret < (int) sizeof(*t)) {
++		log_err("fio: iolog short read\n");
++		return -1;
+ 	} else if (feof(bc->f)) {
+ 		if (++bc->iter < bc->nr_iter) {
+ 			if (fseek(bc->f, 0, SEEK_SET) < 0) {
+@@ -710,11 +713,10 @@ read_skip:
+ 			goto read_skip;
+ 		}
+ 		return ret;
+-	} else if (ret < (int) sizeof(*t)) {
+-		log_err("fio: iolog short read\n");
+-		return -1;
+ 	}
  
- int merge_blktrace_iologs(struct thread_data *td)
- {
--	int nr_logs = get_max_str_idx(td->o.read_iolog_file);
--	struct blktrace_cursor *bcs = calloc(nr_logs,
--					     sizeof(struct blktrace_cursor));
-+	int nr_logs;
-+	struct blktrace_cursor *bcs;
- 	struct blktrace_cursor *bc;
- 	FILE *merge_fp;
- 	char *str, *ptr, *name, *merge_buf = NULL;
- 	int i, ret;
- 
-+	if (!td->o.read_iolog_file) {
-+		log_err("fio: merge_blktrace_file requires read_iolog\n");
-+		return -EINVAL;
-+	}
++	assert(ret == sizeof(*t));
 +
-+	nr_logs = get_max_str_idx(td->o.read_iolog_file);
-+	bcs = calloc(nr_logs, sizeof(struct blktrace_cursor));
- 	if (!bcs)
- 		return -ENOMEM;
+ 	if (bc->swap)
+ 		byteswap_trace(t);
  
 -- 
 2.56.0
