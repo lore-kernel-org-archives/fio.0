@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.71.153.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797485343;
-	b=lJuc2jj2qlx9eb3rdK6MajhT6iGP9atb0L/Dr1BQ3aBLAz95uQKp2Xu0TJpu5IM3Da9w
-	 PuxvPND6tcwgVS0nJBSa3UrfxkOUJjABz7smyrqgwi2KnR49CGShSDW3qwWywHjMCPN3O
-	 SJvDOb6V2VfFQ+Tubjeoqxx3nBFkaO5sUvVWAIUaIjZ0IihN7ynK9s/rhmp92cWyoQTXz
-	 mY5dMQwKAQA+sYJY3RvCUMonxhwLc2VFEXPSZtVV08pn5ErR9ZMfem/fsedtkhMHQn45f
-	 qnxqj1uX4gLTOUvXUaa9Q/+7SwtGbxFD3znaJ8BUc5wokAi5YnTOOiD+5zPgBH8oguA==
+	t=1797598812;
+	b=JoAeLQ77K8/zfvo8/iCpC63f5sisZP4rd51NguazJRIblCA3JGO9PkBYU4QIQVENGLW/
+	 I5hMI0uaKanHDKFNg15U/hC1VbC9mzf6GEXkb5v/nTnlmyq9qM1rPuxZNQUNEBfc8NEeT
+	 zfu6zs7xx7rT5dyz+fF/Za8jZSOnlAySJnmcfhS57xfu+B/vNmdfZ1pnwGPOoSVIobmKL
+	 XwAmDlx2R+BQc5/Q5EX/CBEpb9bNoUIxgDZvp2/s0EryX20SrOFv5BJqvz2T6J6S79bRk
+	 hCrEyTfYqVeuE0ayJr5d+FdY90MugOWfULc1+ZwJFgCt2dqO+TbKVViPzzoJbXhM12Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797485343;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:X-CSE-ConnectionGUID:X-CSE-MsgGUID:Received:
-	 X-CSE-ConnectionGUID:X-CSE-MsgGUID:WDCIronportException:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MPAGt2NFnKgjQ/XzFukkQa6eyrMfd+RgVAoYbHxBlyU=;
-	b=gYUWwxvPHkZ4R9Qhuzp8g6thfmDNcilQZut6ZZVlz2bVbo4ChBMuh1kDl0jCZerkL7w9
-	 LEqfd9p3J7enI7GBDpH5AkjNCrPJucn8GrbvSsnvZhMH2KMZH+bhyl3gAgH0EONRCzSg7
-	 S3DnOU2rzgIiBszQ5k2pmxNDfTQHtVNMKGxMaoZc+A6VDSwqDiux3hVj/t4hHVyIRKHoT
-	 R2snMKa4mnJ0LiB+4lBMAZ8WbqdHObxIpTxvDvuIBgdX3BHpoDMuZW4dBMml/Jdb0SOXz
-	 yd3LngDDvHdkbBRVllESJnEDHMi2MdfOBHjysPQXY+0K9TOOVEoFBBalju8O3Z7m64w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598812;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Subject:From:To:
+	 User-Agent:Date:Message-Id;
+	bh=5roCyxEpPWOH83o9Q42diN7D07d7fNtT/WAQxw4Q2Kc=;
+	b=AiJV5zbKenYcc9xVnYq9q7u/ovoB7kVAVntdUtK03NFClRylR9rA+riCTT4x80GNq/iy
+	 U0MhmdIYW2vchVze3ykGxENtfXsCajqAIXtw5MNY2j4wk5Zz353avPNJSb6vKBJuNBn3z
+	 ObJsKciLBgR0k+PvMjlDAieKl6U/mYSXbg4hGNRkY3C37weh2ZaEWHn8WPDbRwS6AKFTW
+	 m5Lfcqt4ghMkV4POGtzqSn0GQx1Rc4mN5zo3BN2+wZOOBIO5ljm7UJCOvwu4vIKcjFOVC
+	 DIq5HJAyLPOOQG3W0LK0MemHK6KkGRvHIJjQeFVph7i6jwkmtNh2F1VJdl6YijsPYMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=qZ9uMUqC;
-	arc=none smtp.remote-ip=216.71.153.144
-Received: from esa5.hgst.iphmx.com (esa5.hgst.iphmx.com [216.71.153.144])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=kernel.dk;
+	spf=fail smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Te+tNFCZ;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A6B606A6B7
-	for <fio@vger.kernel.org>; Thu, 17 Dec 2026 05:29:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A6B606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E40606A688
+	for <fio@vger.kernel.org>; Fri, 18 Dec 2026 13:00:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E40606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=qZ9uMUqC
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797485342; x=1829021342;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=gxn7Ft8SjH+euRt/vRO1qUxEKccj6daTH/Piel7yo2Q=;
-  b=qZ9uMUqCUf36xe56fZDUlKYkjXeMhzYIqIKVhTLnKK9tX4aTjMGBQztx
-   F/AouFAX6KF8ecYWT86VnhYn6lqnxtfyH9u9ylaqwp3pid1Y+JH5ERJz5
-   YHus8f7eJ+ZGLhLbnVPXyazQGFhNUmQnurr2Ggt9JB5ubYlPlpC20iY8F
-   dLnMHijiOnQsP/va0EHxrnQp0o0gljGCKzO75eTFcmnHwJrryCzru9Rdg
-   NakXkdBWYM/73F5k/Dnp5RBy3BRE4W/4BuhTLdVyRNM8erIjmstfZ9BNY
-   p6Vb7a6T2/sJymf9I5tDxaZZxVaA8Z/mCR1ltfHITliQok5JEbnTCCF8d
-   g==;
-X-CSE-ConnectionGUID: cnjwUjZNQNy7BJll+GJzig==
-X-CSE-MsgGUID: zc08VOHWSF6pTAHWuLRfeQ==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794844800"; 
-   d="scan'208";a="162572467"
-Received: from h199-255-45-15.hgst.com (HELO uls-op-esad3-o.wdc.com) ([199.255.45.15])
-  by ob1.hgst.iphmx.com with ESMTP; 17 Dec 2026 13:29:02 +0800
-X-CSE-ConnectionGUID: OOhRtFsDQQ2jtBrj9rW3wA==
-X-CSE-MsgGUID: aOBd9UroRBS3lTbcxropFQ==
-Received: from uls-op-esai1-o.wdc.com ([10.248.3.45])
-  by uls-op-esad3-o.wdc.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 16 Dec 2026 21:29:02 -0800
-X-CSE-ConnectionGUID: dyoUN0YTS/+I05PqC3EN/w==
-X-CSE-MsgGUID: P0F5HBTKQGOIdXzN5WIcbg==
-WDCIronportException: Internal
-Received: from unknown (HELO shindev.ssa.fujisawa.hgst.com) ([10.149.67.30])
-  by uls-op-esai1-o.wdc.com with ESMTP; 16 Dec 2026 21:29:02 -0800
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: fio@vger.kernel.org,
-	Jens Axboe <axboe@kernel.dk>,
-	Vincent Fu <vincentfu@gmail.com>
-Cc: Damien Le Moal <dlemoal@kernel.org>,
-	Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-Subject: [PATCH v2 8/8] t/blktrace_merge: add tests for the merge fixes
-Date: Thu, 17 Dec 2026 14:28:50 +0900
-Message-ID: <20261217052850.2188586-9-shinichiro.kawasaki@wdc.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261217052850.2188586-1-shinichiro.kawasaki@wdc.com>
-References: <20261217052850.2188586-1-shinichiro.kawasaki@wdc.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Te+tNFCZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Message-Id:Date:To:From:Subject:Sender:
+	Reply-To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=5roCyxEpPWOH83o9Q42diN7D07d7fNtT/WAQxw4Q2Kc=; b=Te+tNFCZr2CsXx7ffaOL15VbKt
+	HifRjOZtGV8bsQadWRN5PkEyMqFu2OH8DBh8IjPC8HQSjLKkj+qjqhVJnQcFhdW6KW02gchkhOWJQ
+	xaqY3Yq65wydN2Qdn9enOrlRqnWmriG/6WyS0n2qRvnFZ28nYf+/I3SOwhLy0K2UF5gtJXutsIVfT
+	iUrJbqs7Zg2a1O/Fj1w3P7vkl6uU2SKY7a/4XSezsNEgsTr/2i+fGHNTd8nc/pit34SjYMA8kvDFP
+	pyatb8Xu5NsIWuCfMyxFkCLJDH9MeB3++WfyuhDRuP7XCS5CjfcJPb+nI0i4SThbKIlM0iAxrLPs0
+	FhdvTLLw==;
+Received: from [96.43.243.2] (helo=kernel.dk)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeXZ6-0000000F996-2Cbj
+	for fio@vger.kernel.org;
+	Fri, 18 Dec 2026 13:00:04 +0000
+Received: by kernel.dk (Postfix, from userid 1000)
+	id E89591BC017F; Fri, 18 Dec 2026 06:00:01 -0700 (MST)
+Subject: Recent changes (master)
+From: Jens Axboe <axboe@kernel.dk>
+To: <fio@vger.kernel.org>
+User-Agent: mail (GNU Mailutils 3.17)
+Date: Fri, 18 Dec 2026 06:00:01 -0700
+Message-Id: <20261218130001.E89591BC017F@kernel.dk>
 X-Mailing-List: fio@vger.kernel.org
 List-Id: <fio.vger.kernel.org>
 List-Post: <mailto:fio@vger.kernel.org>
@@ -82,223 +63,170 @@ List-Subscribe: <mailto:fio+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:fio+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:fio+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add test items that confirm the recent fixes of the merge_blktrace_file
-feature. Extend the expected merge result by the merge_blktrace_scalars
-and the merge_blktrace_iters options: each input is repeated the given
-number of times, each iteration is offset by the unscaled time of the
-last record of the input that is not a notify record, and the timestamps
-are then scaled. Add the option 'partial' to append the given number of
-bytes of a trace record to the first input. This allows testing the
-partial trace short read fix. Also add the option 'error' to check that
-fio fails with the given error message.
+The following changes since commit 87fc370d43613733736f4ae544ee45653049d6d0:
 
-Signed-off-by: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+  t/nvmept_write_mode: add offline verify tests (2026-12-09 19:17:53 -0500)
+
+are available in the Git repository at:
+
+  git://git.kernel.dk/fio.git master
+
+for you to fetch changes up to 3a9f7bfcc3e0788a50b2cfe351ef22f781781e6b:
+
+  Merge branch 'fix-option-callback-types' of https://github.com/mkruskal-google/fio (2026-12-17 12:34:36 -0500)
+
+----------------------------------------------------------------
+Mike Kruskal (1):
+      options: fix option callback function pointer signatures
+
+Vincent Fu (1):
+      Merge branch 'fix-option-callback-types' of https://github.com/mkruskal-google/fio
+
+ engines/io_uring.c |  2 +-
+ options.c          | 35 ++++++++++++++++++++---------------
+ 2 files changed, 21 insertions(+), 16 deletions(-)
+
 ---
- t/blktrace_merge.py | 108 ++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 103 insertions(+), 5 deletions(-)
 
-diff --git a/t/blktrace_merge.py b/t/blktrace_merge.py
-index 61767803..9ee85553 100755
---- a/t/blktrace_merge.py
-+++ b/t/blktrace_merge.py
-@@ -4,13 +4,18 @@
- """
- # blktrace_merge.py
- #
--# Test merging of blktrace files with merge_blktrace_file.
-+# Test merging of blktrace files with merge_blktrace_file,
-+# merge_blktrace_scalars and merge_blktrace_iters.
- #
- # The blktrace input files are generated by this script. The merged trace
- # written by fio is decoded and compared with the result expected from the
- # merge rules:
- #
- #  - only queue events for reads, writes and discards are merged
-+#  - each input is repeated merge_blktrace_iters times, and each iteration
-+#    is offset by the unscaled time of the last record of the input that is
-+#    not a notify record
-+#  - timestamps are then scaled by merge_blktrace_scalars percent
- #  - records of all inputs are ordered by timestamp
- #  - pdu data is dropped
- #
-@@ -31,10 +36,12 @@ import os
- import sys
- import time
- import struct
-+import locale
- import argparse
- from collections import namedtuple
- from pathlib import Path
- from fiotestlib import FioJobCmdTest, run_fio_tests
-+from fiotestcommon import SUCCESS_NONZERO
- 
- 
- BLK_IO_TRACE_MAGIC = 0x65617400
-@@ -47,13 +54,17 @@ BLK_TC_READ = 1 << 0
- BLK_TC_WRITE = 1 << 1
- BLK_TC_QUEUE = 1 << 4
- BLK_TC_COMPLETE = 1 << 7
-+BLK_TC_NOTIFY = 1 << 10
- BLK_TC_DISCARD = 1 << 13
- __BLK_TA_QUEUE = 1
- __BLK_TA_COMPLETE = 8
-+__BLK_TN_TIMESTAMP = 1
- 
- QUEUE_READ = __BLK_TA_QUEUE | ((BLK_TC_QUEUE | BLK_TC_READ) << BLK_TC_SHIFT)
- QUEUE_WRITE = __BLK_TA_QUEUE | ((BLK_TC_QUEUE | BLK_TC_WRITE) << BLK_TC_SHIFT)
- COMPLETE_READ = __BLK_TA_COMPLETE | ((BLK_TC_COMPLETE | BLK_TC_READ) << BLK_TC_SHIFT)
-+COMPLETE_WRITE = __BLK_TA_COMPLETE | ((BLK_TC_COMPLETE | BLK_TC_WRITE) << BLK_TC_SHIFT)
-+NOTIFY_TIMESTAMP = __BLK_TN_TIMESTAMP | (BLK_TC_NOTIFY << BLK_TC_SHIFT)
- 
- DEVICE = 8 << 20
- 
-@@ -78,6 +89,17 @@ TRACES = {
-         trace(1, 2900, 100008, QUEUE_WRITE),
-         trace(2, 4700, 100016, QUEUE_READ),
-     ],
-+    'blkparse': [
-+        trace(0, 2843953433229520, 0, NOTIFY_TIMESTAMP, pdu_len=8),
-+        trace(1, 1000, 0, QUEUE_READ),
-+        trace(2, 1500, 0, COMPLETE_READ),
-+        trace(3, 2000, 8, QUEUE_WRITE),
-+        trace(4, 2600, 8, COMPLETE_WRITE),
-+        trace(0, 2843953433239520, 0, NOTIFY_TIMESTAMP, pdu_len=8),
-+    ],
-+    'idle': [
-+        trace(0, 2843953433229520, 0, NOTIFY_TIMESTAMP, pdu_len=8),
-+    ],
+Diff of recent changes:
+
+diff --git a/engines/io_uring.c b/engines/io_uring.c
+index 78a0a8e4..beb7f585 100644
+--- a/engines/io_uring.c
++++ b/engines/io_uring.c
+@@ -396,7 +396,7 @@ static int str_write_mode_cb(void *data, const char *str)
+ 	return 0;
  }
  
+-static int fio_ioring_sqpoll_cb(void *data, unsigned long long *val)
++static int fio_ioring_sqpoll_cb(void *data, long long *val)
+ {
+ 	struct ioring_options *o = data;
  
-@@ -115,6 +137,11 @@ def is_merged(r):
-     return (r.action & 0xffff) == __BLK_TA_QUEUE and r.action & ddir_mask
+diff --git a/options.c b/options.c
+index e707203d..7d37dc5c 100644
+--- a/options.c
++++ b/options.c
+@@ -781,7 +781,7 @@ static int str_rwmix_write_cb(void *data, long long *val)
+ 	return 0;
+ }
  
+-static int str_exitall_cb(void)
++static int str_exitall_cb(void fio_unused *data, int fio_unused *il)
+ {
+ 	exitall_on_terminate = true;
+ 	return 0;
+@@ -813,9 +813,10 @@ int fio_cpus_split(os_cpu_mask_t *mask, unsigned int cpu_index)
+ 	return fio_cpu_count(mask);
+ }
  
-+def is_notify(r):
-+    """Return True if this trace record is a notify record."""
-+    return r.action & (BLK_TC_NOTIFY << BLK_TC_SHIFT)
-+
-+
- class BlktraceMergeTest(FioJobCmdTest):
-     """Merge blktrace files and check the merged trace."""
+-static int str_cpumask_cb(void *data, unsigned long long *val)
++static int str_cpumask_cb(void *data, long long *val)
+ {
+ 	struct thread_data *td = cb_data_to_td(data);
++	unsigned long long v = *val;
+ 	unsigned int i;
+ 	long max_cpu;
+ 	int ret;
+@@ -833,7 +834,7 @@ static int str_cpumask_cb(void *data, unsigned long long *val)
+ 	max_cpu = cpus_configured();
  
-@@ -130,24 +157,45 @@ class BlktraceMergeTest(FioJobCmdTest):
-         for name in self.fio_opts['inputs']:
-             filename = os.path.abspath(f"{stub}.{name}.bin")
-             write_trace_file(filename, TRACES[name])
-+            if not inputs and 'partial' in self.fio_opts:
-+                with open(filename, "ab") as f:
-+                    f.write(struct.pack("=" + BLK_IO_TRACE_FMT,
-+                                        BLK_IO_TRACE_MAGIC | BLK_IO_TRACE_VERSION,
-+                                        *TRACES[name][0])[:self.fio_opts['partial']])
-             inputs.append(filename)
+ 	for (i = 0; i < sizeof(int) * 8; i++) {
+-		if ((1 << i) & *val) {
++		if ((1ULL << i) & v) {
+ 			if (i >= max_cpu) {
+ 				log_err("fio: CPU %d too large (max=%ld)\n", i,
+ 								max_cpu - 1);
+@@ -954,7 +955,7 @@ static int str_log_cpus_allowed_cb(void *data, const char *input)
+ #endif /* FIO_HAVE_CPU_AFFINITY */
  
-         self.merge_file = os.path.abspath(f"{stub}.merged.bin")
+ #ifdef CONFIG_LIBNUMA
+-static int str_numa_cpunodes_cb(void *data, char *input)
++static int str_numa_cpunodes_cb(void *data, const char *input)
+ {
+ 	struct thread_data *td = cb_data_to_td(data);
+ 	struct bitmask *verify_bitmask;
+@@ -979,13 +980,14 @@ static int str_numa_cpunodes_cb(void *data, char *input)
+ 	return 0;
+ }
  
-         fio_args = [
-                     "--name=merge",
--                    "--merge-blktrace-only",
--                    f"--read_iolog={':'.join(inputs)}",
-                     f"--merge_blktrace_file={self.merge_file}",
-                     f"--output={self.filenames['output']}",
-                    ]
-+        if inputs:
-+            fio_args.append(f"--read_iolog={':'.join(inputs)}")
-+        for opt in ['merge_blktrace_scalars', 'merge_blktrace_iters']:
-+            if opt in self.fio_opts:
-+                fio_args.append(f"--{opt}={self.fio_opts[opt]}")
-+        fio_args.append("--merge-blktrace-only")
+-static int str_numa_mpol_cb(void *data, char *input)
++static int str_numa_mpol_cb(void *data, const char *input)
+ {
+ 	struct thread_data *td = cb_data_to_td(data);
+ 	const char * const policy_types[] =
+ 		{ "default", "prefer", "bind", "interleave", "local", NULL };
+ 	int i;
+-	char *nodelist;
++	const char *nodelist;
++	size_t mode_len;
+ 	struct bitmask *verify_bitmask;
  
-         super().setup(fio_args)
+ 	if (parse_dryrun())
+@@ -995,12 +997,15 @@ static int str_numa_mpol_cb(void *data, char *input)
  
-     def expected_records(self):
-         """Return the records expected in the merged trace."""
--        merged = [r._replace(pdu_len=0) for name in self.fio_opts['inputs']
--                  for r in TRACES[name] if is_merged(r)]
-+        names = self.fio_opts['inputs']
-+        scalars = self.fio_opts.get('merge_blktrace_scalars', ':'.join(['100'] * len(names)))
-+        iters = self.fio_opts.get('merge_blktrace_iters', ':'.join(['1'] * len(names)))
-+
-+        merged = []
-+        for name, scalar, nr_iter in zip(names, scalars.split(':'), iters.split(':')):
-+            records = [r for r in TRACES[name] if is_merged(r)]
-+            if not records:
-+                continue
-+            length = [r.time for r in TRACES[name] if not is_notify(r)][-1]
-+            for i in range(int(nr_iter)):
-+                merged += [r._replace(time=(r.time + i * length) * int(scalar) // 100,
-+                                      pdu_len=0) for r in records]
-+
-         return sorted(merged, key=lambda r: r.time)
+ 	nodelist = strchr(input, ':');
+ 	if (nodelist) {
+-		/* NUL-terminate mode */
+-		*nodelist++ = '\0';
++		mode_len = nodelist - input;
++		nodelist++;
++	} else {
++		mode_len = strlen(input);
+ 	}
  
-     def fail(self, reason):
-@@ -160,6 +208,13 @@ class BlktraceMergeTest(FioJobCmdTest):
-         if not self.passed:
-             return
+ 	for (i = 0; i <= MPOL_LOCAL; i++) {
+-		if (!strcmp(input, policy_types[i])) {
++		if (strlen(policy_types[i]) == mode_len &&
++		    !strncmp(input, policy_types[i], mode_len)) {
+ 			td->o.numa_mem_mode = i;
+ 			break;
+ 		}
+@@ -1016,8 +1021,8 @@ static int str_numa_mpol_cb(void *data, char *input)
+ 		 * Insist on a nodelist of one node only
+ 		 */
+ 		if (nodelist) {
+-			char *rest = nodelist;
+-			while (isdigit(*rest))
++			const char *rest = nodelist;
++			while (isdigit((unsigned char)*rest))
+ 				rest++;
+ 			if (*rest) {
+ 				log_err("fio: one node only for \'prefer\'\n");
+@@ -1033,7 +1038,7 @@ static int str_numa_mpol_cb(void *data, char *input)
+ 		 * Default to online nodes with memory if no nodelist
+ 		 */
+ 		if (!nodelist)
+-			nodelist = strdup("all");
++			nodelist = "all";
+ 		break;
+ 	case MPOL_LOCAL:
+ 	case MPOL_DEFAULT:
+@@ -1774,7 +1779,7 @@ static int str_buffer_pattern_cb(void *data, const char *input)
+ 	return 0;
+ }
  
-+        if 'error' in self.fio_opts:
-+            with open(self.filenames['stderr'], "r",
-+                      encoding=locale.getpreferredencoding()) as f:
-+                if self.fio_opts['error'] not in f.read():
-+                    self.fail(f"expected error '{self.fio_opts['error']}' not found")
-+            return
-+
-         expected = self.expected_records()
-         try:
-             merged = read_trace_file(self.merge_file)
-@@ -191,6 +246,49 @@ TEST_LIST = [
-             },
-         "test_class": BlktraceMergeTest,
-     },
-+    # Scale and repeat a trace that ends with a queue event and a trace that
-+    # ends with completion and notify events like blkparse output.
-+    {
-+        "test_id": 2,
-+        "fio_opts": {
-+            "inputs": ['a', 'blkparse'],
-+            "merge_blktrace_scalars": "50:50",
-+            "merge_blktrace_iters": "2:2",
-+            },
-+        "test_class": BlktraceMergeTest,
-+    },
-+    # Repeat a trace with only a notify record, like the trace of an idle
-+    # device, before another trace.
-+    {
-+        "test_id": 3,
-+        "fio_opts": {
-+            "inputs": ['idle', 'a'],
-+            "merge_blktrace_iters": "2:1",
-+            },
-+        "test_class": BlktraceMergeTest,
-+    },
-+    # Run merge_blktrace_file without read_iolog.
-+    {
-+        "test_id": 4,
-+        "fio_opts": {
-+            "inputs": [],
-+            "error": "merge_blktrace_file requires read_iolog",
-+            },
-+        "test_class": BlktraceMergeTest,
-+        "success": SUCCESS_NONZERO,
-+    },
-+    # Merge a trace that ends with a partial trace record, which makes fio
-+    # fail.
-+    {
-+        "test_id": 5,
-+        "fio_opts": {
-+            "inputs": ['a', 'b'],
-+            "partial": 20,
-+            "error": "fio: iolog short read",
-+            },
-+        "test_class": BlktraceMergeTest,
-+        "success": SUCCESS_NONZERO,
-+    },
- ]
+-static int str_buffer_compress_cb(void *data, unsigned long long *il)
++static int str_buffer_compress_cb(void *data, long long *il)
+ {
+ 	struct thread_data *td = cb_data_to_td(data);
  
+@@ -1783,7 +1788,7 @@ static int str_buffer_compress_cb(void *data, unsigned long long *il)
+ 	return 0;
+ }
  
--- 
-2.56.0
-
+-static int str_dedupe_cb(void *data, unsigned long long *il)
++static int str_dedupe_cb(void *data, long long *il)
+ {
+ 	struct thread_data *td = cb_data_to_td(data);
+ 
+@@ -1904,7 +1909,7 @@ static int str_size_cb(void *data, long long *__val)
+ 	return 0;
+ }
+ 
+-static int str_io_size_cb(void *data, unsigned long long *__val)
++static int str_io_size_cb(void *data, long long *__val)
+ {
+ 	struct thread_data *td = cb_data_to_td(data);
+ 	unsigned long long v = *__val;
